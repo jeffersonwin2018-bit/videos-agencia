@@ -7,6 +7,7 @@ Estas reglas son obligatorias salvo que el usuario indique explícitamente lo co
 
 Antes de escribir un guion, proponer una idea o diseñar un video, **lee siempre y por completo** estos archivos:
 
+- `contexto/objetivos.md` — visión estratégica: propósito, meta de negocio, flujo multi-dispositivo y mentalidad de producción.
 - `contexto/estilo-y-tono.md` — voz, tono, público y estilo visual.
 - `contexto/guiones-referencia.md` — guiones modelo de estructura y ritmo.
 - `contexto/ideas-agencia.md` — banco de ideas, servicios y ángulos.
