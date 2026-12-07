@@ -1,7 +1,23 @@
-node_modules
-dist
-.DS_Store
-.env
+# Dependencias
+node_modules/
 
-# Ignore the output video from Git but not videos you import into src/.
-out
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Salida de renders pesados
+out/
+public/renders/*.mp4
+
+# Cachés y temporales
+dist/
+.cache/
+.remotion/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# Local de Claude (no subir permisos/configuración personal)
+.claude/settings.local.json

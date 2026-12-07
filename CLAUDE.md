@@ -1,0 +1,82 @@
+# CLAUDE.md — Reglas de producción de videos-agencia
+
+Proyecto Remotion (v4.0.548) para producir videos cortos verticales para redes sociales.
+Estas reglas son obligatorias salvo que el usuario indique explícitamente lo contrario.
+
+## 0. Contexto obligatorio (leer ANTES de cualquier guion o diseño)
+
+Antes de escribir un guion, proponer una idea o diseñar un video, **lee siempre y por completo** estos archivos:
+
+- `contexto/estilo-y-tono.md` — voz, tono, público y estilo visual.
+- `contexto/guiones-referencia.md` — guiones modelo de estructura y ritmo.
+- `contexto/ideas-agencia.md` — banco de ideas, servicios y ángulos.
+
+Sigue su estilo y tono. Si alguno está vacío (solo plantilla), avisa al usuario antes de continuar.
+
+**Nube (Claude Code Web/Móvil):** el MCP de fal está en `.mcp.json` y lee la variable de entorno `FAL_KEY` (configúrala en el entorno del proyecto en la nube; nunca la subas al repo).
+
+## 1. Formato por defecto
+
+- **Resolución:** vertical **1080x1920** (9:16).
+- **Frame rate:** **30 fps**.
+- Toda nueva `<Composition>` en `src/Root.tsx` usa `width={1080}`, `height={1920}`, `fps={30}`.
+- Calcula `durationInFrames` a partir de la duración real del audio de voz (segundos × 30), nunca a ojo.
+- Diseña para zonas seguras de móvil: deja libres ~250px arriba y ~350px abajo para la UI de TikTok/Reels/Shorts.
+
+## 2. Skills de Remotion (obligatorio)
+
+Antes de escribir o modificar cualquier código de Remotion, **carga las skills de Remotion**:
+
+- `remotion:remotion-best-practices` — siempre primero (router general).
+- `remotion:remotion-markup` — animación, contenido y efectos.
+- `remotion:remotion-captions` — transcripción y subtítulos.
+- `remotion:remotion-interactivity` — estructura editable en Remotion Studio.
+- `remotion:remotion-render` — para exportar.
+- `remotion:remotion-studio` — para previsualizar.
+- `remotion:remotion-docs` — ante cualquier duda de API.
+
+No inventes APIs de Remotion: consulta las skills/documentación.
+
+## 3. Voz en español — ElevenLabs vía fal.ai
+
+- Genera toda la locución con **ElevenLabs a través de fal.ai** (MCP `fal`), en **español**.
+- Usa un modelo multilingüe de ElevenLabs (p. ej. multilingual v2 / v3) y especifica idioma español.
+- Guarda el audio en `public/audio/` y referéncialo con `staticFile()`.
+- Si es posible, obtén timestamps por palabra (alignment) del TTS; si no, transcribe el audio (ver skill `remotion-captions`) para sincronizar subtítulos.
+
+## 4. Imágenes cinematográficas económicas — fal.ai
+
+- Genera imágenes con **modelos de imagen económicos de fal.ai** (p. ej. variantes FLUX schnell/dev u otros de bajo costo).
+- Estilo: **cinematográfico** — iluminación dramática, profundidad de campo, color grading, composición vertical 9:16.
+- Genera directamente en proporción vertical (9:16 / 1080x1920 o superior) para evitar recortes.
+- Guarda en `public/images/`.
+- **NO usar modelos de video de IA** (Kling, Veo, Seedance, etc.) ni otros modelos costosos **salvo que el usuario lo pida explícitamente**. El movimiento se crea en Remotion (ver punto 5).
+- Si el costo de una tanda parece alto, consulta el precio (`get_pricing` / `estimate_cost`) y avisa antes de lanzarla.
+
+## 5. Animación dinámica de cámara en Remotion
+
+Las imágenes estáticas nunca quedan estáticas en pantalla:
+
+- Aplica movimientos de cámara: **Ken Burns, zoom in/out, paneos, push-ins, ligeras rotaciones**.
+- Usa `interpolate()` y `spring()` con easing suave; varía el tipo de movimiento entre escenas.
+- Añade **zooms de énfasis** (punch-ins) sincronizados con palabras clave o golpes del audio.
+- Transiciones entre escenas dinámicas (`@remotion/transitions` o equivalentes), manteniendo ritmo ágil (cambio de plano cada ~2–4 s).
+- Renderiza imágenes con `<Img>` de Remotion, ligeramente sobredimensionadas para que el zoom no muestre bordes.
+
+## 6. Subtítulos palabra por palabra de alto contraste
+
+- Subtítulos **sincronizados palabra por palabra** (estilo karaoke / TikTok), usando los timestamps del audio.
+- **Alto contraste:** texto blanco o amarillo, fuente bold/black grande (~70–90px), contorno o sombra negra gruesa.
+- Resalta la palabra activa (color de acento, escala o fondo) frente al resto.
+- Agrupa en frases cortas (1–4 palabras por página) y colócalas en la zona segura, centradas en el tercio inferior-medio.
+- Seguir la skill `remotion:remotion-captions` (`@remotion/captions`, `createTikTokStyleCaptions`).
+
+## Flujo de trabajo estándar
+
+1. Guion en español → 2. Voz (ElevenLabs/fal) → 3. Timestamps por palabra → 4. Imágenes cinematográficas (fal, económico) → 5. Composición Remotion 1080x1920@30 con cámara dinámica → 6. Subtítulos palabra por palabra → 7. Preview en Studio → 8. Render.
+
+## Comandos
+
+- `npm run dev` — Remotion Studio.
+- `npx remotion render <CompositionId> out/<nombre>.mp4` — render final.
+- `npm run lint` — ESLint + TypeScript.
