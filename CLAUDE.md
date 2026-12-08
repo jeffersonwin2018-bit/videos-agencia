@@ -77,12 +77,21 @@ Las imágenes estáticas nunca quedan estáticas en pantalla:
 - Agrupa en frases cortas (1–4 palabras por página) y colócalas en la zona segura, centradas en el tercio inferior-medio.
 - Seguir la skill `remotion:remotion-captions` (`@remotion/captions`, `createTikTokStyleCaptions`).
 
+## 7. Música
+
+- Biblioteca en `public/music/<mood>/` con licencias en `public/music/licencias.csv`; catálogo con `npm run musica -- catalogar`. No usar pistas sin licencia registrada en videos publicados.
+- Si nada encaja, generar con fal una pista de la duración exacta (económico: Stable Audio 3 Medium o Sonilo; avisar costo si es otro modelo).
+- **No meter la música en la composición de Remotion.** Renderizar con voz + SFX y mezclar después: `npm run musica -- mezclar out/<video>.mp4 public/audio/<voz> public/music/<mood>/<pista> [salida] --drop=<seg del momento compartible>`. Entregar las dos versiones (con y sin música).
+- Reglas de mezcla en `contexto/sistema-guiones.md` §11.
+
 ## Flujo de trabajo estándar
 
-0. Idea puntuada y guion aprobado por la puerta de calidad (`contexto/sistema-guiones.md`) → 1. Guion en español con 2–3 ganchos → 2. Voz (ElevenLabs/fal) → 3. Timestamps por palabra → 4. Imágenes cinematográficas (fal, económico) → 5. Composición Remotion 1080x1920@30 con cámara dinámica → 6. Subtítulos palabra por palabra → 7. Preview en Studio → 8. Render.
+0. Idea puntuada y guion aprobado por la puerta de calidad (`contexto/sistema-guiones.md`) → 1. Guion en español con 2–3 ganchos → 2. Voz (ElevenLabs/fal) → 3. Timestamps por palabra → 4. Imágenes cinematográficas (fal, económico) → 5. Composición Remotion 1080x1920@30 con cámara dinámica → 6. Subtítulos palabra por palabra → 7. Preview en Studio → 8. Render (voz + SFX) → 9. Mezcla de música (con y sin música).
 
 ## Comandos
 
 - `npm run dev` — Remotion Studio.
 - `npx remotion render <CompositionId> out/<nombre>.mp4` — render final.
 - `npm run lint` — ESLint + TypeScript.
+- `npm run musica -- catalogar` / `npm run musica -- mezclar …` — música.
+- `npm run panel` — regenera el panel de equipo.

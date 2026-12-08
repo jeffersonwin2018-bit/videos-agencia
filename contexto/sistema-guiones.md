@@ -53,8 +53,8 @@ Cada idea pertenece a **un** pilar. Si no cabe en ninguno, no se hace.
 
 ## 3. Anatomía de un guion (30–55 s)
 
-Ritmo de voz de Jefferson (habla un poco lento, con pausas): **~2.4 palabras/s**.
-30 s ≈ 70 palabras · 40 s ≈ 95 · 55 s ≈ 130. Si el guion pasa de 135 palabras, se corta, no se acelera.
+Ritmo de voz (ElevenLabs en español, estimado): **~2.4–2.6 palabras/s**. Se mide con el primer audio real y se anota en `aprendizajes.md`.
+30 s ≈ 70 palabras · 40 s ≈ 95 · 55 s ≈ 130. Si el guion pasa de 135 palabras, se corta, no se acelera la voz.
 
 | Tramo | Tiempo | Trabajo | Regla |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Puntuar 0–2 cada criterio. **Se produce con ≥ 15/20 y sin ningún 0 en G1, G
 | G9 | Duración | > 60 s o < 15 s | 55–60 s | 20–55 s y ≤ 135 palabras |
 | G10 | Voz de la marca | Cursi, autopromoción, clichés | Correcto pero plano | Seco, directo, con criterio propio |
 
-Además, antes de producir: **lectura en voz alta cronometrada** (si Jefferson se traba, se reescribe la frase) y búsqueda web para verificar cada dato.
+Además, antes de producir: búsqueda web para verificar cada dato y **lectura en voz alta** (teleprompter del panel): si una frase cuesta decirla, a la IA también le sonará rara.
 
 ## 7. CTA según objetivo
 
@@ -148,7 +148,18 @@ Cada 10 videos: resumir en `contexto/aprendizajes.md` qué familias de gancho, p
 
 ## 10. Cadencia realista
 
-Con 1–2 videos por sesión: **3 por semana** (2 Xapiensys + 1 Jefferson) se sostiene; más que eso baja la calidad. Mejor 3 que pasen la puerta que 7 que no. Grabar la voz de 2–3 guiones en una sola sesión de audio.
+Con 1–2 videos por sesión: **3 por semana** (2 Xapiensys + 1 Jefferson) se sostiene; más que eso baja la calidad. Mejor 3 que pasen la puerta que 7 que no. Generar la voz de 2–3 guiones juntos y revisar la pronunciación de nombres propios antes de renderizar.
+
+## 11. Música
+
+La música sostiene, no protagoniza: si se nota, está alta.
+
+- **Biblioteca propia primero** (`public/music/<mood>/`, ver `public/music/LEEME.md`). Solo pistas con fila en `licencias.csv`.
+- **Si ninguna encaja:** generar con fal una pista a medida de la duración exacta. Por precio y licencia: Stable Audio 3 Medium (~US$0.04 por pista, entrenado con datos licenciados) o Sonilo (~US$0.0025/s, licencia comercial). ElevenLabs Music solo si hace falta más calidad (~US$0.60/min).
+- **Mood por formato:** A sketch → `groove` · B narración → `lofi`/`tension` · C arena → `synthwave` · D niveles → `synthwave`/`tension` + `epico` en el logro final · E prueba real → `lofi`.
+- **Mezcla:** voz a −14 LUFS; música a −22 LUFS que baja ~10 dB sola cuando hay voz (sidechain). Sin silencio al inicio: la música ya suena en el cuadro 0. El **drop** de la pista se alinea con el momento compartible o el remate (`--drop=SEG`).
+- **La música se mezcla después del render** (`npm run musica -- mezclar`, segundos con ffmpeg). Así se cambia de pista sin volver a renderizar, y el render original sirve como versión **sin música** para poner un audio en tendencia dentro de TikTok/Instagram cuando convenga.
+- "Sin copyright" casi nunca significa sin condiciones: muchas pistas piden atribución o están en Content ID (YouTube reclama los ingresos; Instagram/Facebook pueden silenciar). Por eso se registra la licencia de cada una.
 
 ## Fuentes de la investigación (dic. 2026)
 

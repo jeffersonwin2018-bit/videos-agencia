@@ -8,7 +8,8 @@ objetivo: confianza
 formato: A                     # sketch: dueño (gato NPC con delantal) vs. robot Xapiensys
 duracion_objetivo_s: 48        # 130 palabras: ~54 s a ritmo de narración, ~47 s a ritmo de sketch
 palabras: 130
-voz: jefferson                 # ambas voces; robot con --pitch (preset robot)
+voz: elevenlabs                # dos voces fijas: dueño (adulto, cálido) y robot (más aguda, neutra)
+musica: groove                 # drop en el beat 7 (tarjeta-dato, ~18 s)
 envio: "Se lo manda al dueño de un local que conoce, porque 'esto te pasa a ti'"
 cta: "¿Tu negocio sale en Google? Búscalo y dime en qué puesto."
 puntaje_puerta: 18/20

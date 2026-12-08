@@ -7,8 +7,9 @@ pilar: X1                      # ver sistema-guiones.md §2
 objetivo: confianza            # alcance | confianza | conversion
 formato: A                     # A sketch · B narración · C arena · D niveles · E prueba real
 duracion_objetivo_s: 40
-palabras: 0                    # ≤ 135; ~2.4 palabras/s
-voz: jefferson                 # jefferson (grabación real) | elevenlabs (solo si Jefferson lo aprueba)
+palabras: 0                    # ≤ 135; ~2.4–2.6 palabras/s
+voz: elevenlabs                # voces por personaje: ver aprendizajes.md
+musica: groove                 # mood (public/music/<mood>/) · drop en el beat del momento compartible
 envio: "Se lo manda a ___ porque ___"
 cta: "..."
 puntaje_puerta: 0/20           # §6; producir con ≥ 15 y sin 0 en G1, G2, G5

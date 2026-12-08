@@ -419,9 +419,10 @@ function viewGuion(v, id) {
   </div>
   ${g.intro ? `<div class="md">${md(g.intro)}</div>` : ""}
   <div class="sec"><div class="meta">
-    <div><span>Palabras (voz)</span><b>${wc} · ≈${Math.round(wc / 2.4)} s a 2.4 p/s</b></div>
+    <div><span>Palabras (voz)</span><b>${wc} · ≈${Math.round(wc / 2.5)} s a 2.5 p/s</b></div>
     <div><span>Duración objetivo</span><b>${esc(m.duracion_objetivo_s)} s</b></div>
     <div><span>Voz</span><b>${esc(m.voz)}</b></div>
+    <div><span>Música</span><b>${esc(m.musica || "—")}</b></div>
     <div><span>¿A quién se lo mandan?</span><b>${esc(m.envio)}</b></div>
     <div><span>CTA</span><b>${esc(m.cta)}</b></div>
   </div>

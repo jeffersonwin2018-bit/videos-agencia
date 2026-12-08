@@ -19,7 +19,9 @@
 - Antes de producir: revisar el guion y decir qué cambiar, directo.
 
 ## La voz
-- Su voz es la voz de la marca. **Nada de clonación con IA** (prefiere autenticidad). Si falta su audio, no inventar voz: entregar guion + storyboard/preview y pedir la grabación.
+- **Decisión (dic. 2026): Jefferson no graba.** Entrega el guion auditado y la locución se genera con **ElevenLabs vía fal** (ver CLAUDE.md §3), con voces de la biblioteca de ElevenLabs. Sigue sin clonarse su voz.
+- Fijar una voz por personaje y no cambiarla: narrador Jefferson/gato, robot Xapiensys, cliente/dueño. Guardar los IDs en `aprendizajes.md` cuando se elijan.
+- Lo de abajo (presets y grabación) aplica solo si algún día vuelve a grabar.
 - **Preset por defecto: `natural`**: limpieza de ruido, highpass, de-esser, EQ cálida (+3 dB 120 Hz, −2.5 dB 320 Hz, +2.5 dB 3.2 kHz, +1.5 dB 9 kHz), compresión 3.5:1, normalización −14 LUFS.
 - Otros presets solo si los pide: `documental` (−1.5 semitonos + sala corta), `cine` (−3 semitonos, graves fuertes), `robot` (capa metálica, para gamer o mascota).
 - Tono base ~114 Hz.

@@ -8,7 +8,8 @@ objetivo: alcance
 formato: C                     # arena gamer: 3 rounds + tabla
 duracion_objetivo_s: 48
 palabras: ~115
-voz: jefferson
+voz: elevenlabs                # narrador
+musica: synthwave              # drop en la tabla final (beat 6)
 envio: "Se lo manda al amigo que dice 'para qué pagas una web si la IA te la hace'"
 cta: "¿Cuál contratarías tú? ¿O la harías a mano?"
 puntaje_puerta: 13/20          # NO producir hasta hacer la prueba real (G5 = 0)

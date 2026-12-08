@@ -28,7 +28,8 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "panel": "node scripts/build-panel.mjs",
-    "panel:user": "node scripts/panel-user.mjs"
+    "panel:user": "node scripts/panel-user.mjs",
+    "musica": "node scripts/musica.mjs"
   },
   "allowScripts": {
     "esbuild": false
