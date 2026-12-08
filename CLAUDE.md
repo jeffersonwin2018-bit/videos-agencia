@@ -10,6 +10,10 @@ Antes de escribir un guion, proponer una idea o diseñar un video, **lee siempre
 - `contexto/estilo-y-tono.md` — voz, tono, público y estilo visual.
 - `contexto/guiones-referencia.md` — guiones modelo de estructura y ritmo.
 - `contexto/ideas-agencia.md` — banco de ideas, servicios y ángulos.
+- `contexto/sistema-guiones.md` — **sistema de guiones**: pilares por marca, anatomía, banco de ganchos, puerta de calidad (≥ 15/20 para producir), CTA y medición.
+- `contexto/aprendizajes.md` — lo que dicen los datos propios; manda sobre las reglas generales cuando hay datos.
+
+Todo guion se escribe con la plantilla `guiones/_plantilla.md` (skill `guion-viral`) y **no se produce** (voz, imágenes, render) si no pasa la puerta de calidad. Tras publicar, registrar en `contexto/registro-videos.md`.
 
 Sigue su estilo y tono. Si alguno está vacío (solo plantilla), avisa al usuario antes de continuar.
 
@@ -73,7 +77,7 @@ Las imágenes estáticas nunca quedan estáticas en pantalla:
 
 ## Flujo de trabajo estándar
 
-1. Guion en español → 2. Voz (ElevenLabs/fal) → 3. Timestamps por palabra → 4. Imágenes cinematográficas (fal, económico) → 5. Composición Remotion 1080x1920@30 con cámara dinámica → 6. Subtítulos palabra por palabra → 7. Preview en Studio → 8. Render.
+0. Idea puntuada y guion aprobado por la puerta de calidad (`contexto/sistema-guiones.md`) → 1. Guion en español con 2–3 ganchos → 2. Voz (ElevenLabs/fal) → 3. Timestamps por palabra → 4. Imágenes cinematográficas (fal, económico) → 5. Composición Remotion 1080x1920@30 con cámara dinámica → 6. Subtítulos palabra por palabra → 7. Preview en Studio → 8. Render.
 
 ## Comandos
 

@@ -15,6 +15,16 @@
 - [ ] **Arena gamer** "Sin web vs Plantilla vs A medida" (demo `ArenaDemo` ya existe; convertir en video de marca).
 - [ ] Más biografías/historias de empresas en formato D ("de cero a X").
 
+### Banco nuevo (sistema de guiones, dic. 2026; puntuar con la puerta antes de producir)
+- [x] **X1 · Xapiensys:** "La pollería que no sale en Google" → guion en `guiones/2026-12-xapiensys-no-sale-en-google.md` (18/20).
+- [ ] **J2 · Jefferson:** "Le pedí la misma web a tres IAs" → esqueleto en `guiones/2026-12-jefferson-tres-ias-una-web.md`. Bloqueado hasta hacer la prueba real.
+- [ ] **X1 · Xapiensys:** "—¿Tienes web? —Tengo Facebook." (sketch, situación reconocible).
+- [ ] **X1 · Xapiensys:** el pedido de WhatsApp que se respondió 2 horas tarde (sketch con contador de tiempo).
+- [ ] **X5 · Xapiensys:** "Mi sobrino me la hace" (mito vs. realidad, arena: sobrino vs. plantilla vs. a medida).
+- [ ] **X4 · Xapiensys:** demo de 30 s de un bot que toma pedidos (solo si existe y funciona de verdad).
+- [ ] **J3 · Jefferson:** "Cuánto me costó hacer este video" (construyo en público: créditos, render, errores como dato).
+- [ ] **J4 · Jefferson:** opinión técnica contracorriente (definir tema con datos).
+
 ## En producción / pendientes
 1. **Jensen Huang** (formato D): preview sin voz ya hecho (57 s). Falta que Jefferson grabe el guion en un solo audio, en orden y con pausas → voz natural → sincronizar → render final.
 2. **Historia de Anthropic:** regrabar el inicio con el nuevo gancho y corregir "escisión" y "depender" (ver `guiones-referencia.md`). Formato sugerido: narración 3D o por niveles.
