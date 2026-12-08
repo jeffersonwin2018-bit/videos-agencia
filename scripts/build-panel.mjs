@@ -130,4 +130,6 @@ const out = tpl
   .replace("/*__USERS__*/null", safe(usuarios));
 if (out === tpl) throw new Error("No se encontraron los marcadores /*__DATA__*/ en la plantilla");
 writeFileSync(join(root, "panel/index.html"), out);
+// Datos sin usuarios para el admin de xapiensys.com (lo lee en servidor desde GitHub).
+writeFileSync(join(root, "panel/data.json"), JSON.stringify(data));
 console.log(`panel/index.html listo: ${guiones.length} guiones, ${ganchosBanco.length} familias de gancho, ${puertaCriterios.length} criterios.`);

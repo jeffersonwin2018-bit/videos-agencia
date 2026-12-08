@@ -21,3 +21,11 @@ Thumbs.db
 
 # Local de Claude (no subir permisos/configuración personal)
 .claude/settings.local.json
+
+# Música: el repo es público. Los audios NO se suben hasta que el repo sea privado
+# (licencias de creadores prohíben redistribuirlos). Se versiona solo catalogo.json y licencias.csv.
+public/music/**/*.mp3
+public/music/**/*.wav
+public/music/**/*.m4a
+public/music/**/*.ogg
+public/music/**/*.flac

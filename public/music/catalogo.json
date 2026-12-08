@@ -1,0 +1,240 @@
+{
+  "generado": "2026-12-08T21:43:17.482Z",
+  "pistas": [
+    {
+      "archivo": "epico/action-music-no-copyright.mp3",
+      "mood": "epico",
+      "titulo": "action-music-no-copyright",
+      "duracion_s": 112.2,
+      "lufs": -8.2,
+      "drop_s": 80,
+      "energia_media": 0.129,
+      "licencia": null
+    },
+    {
+      "archivo": "epico/dragon-castle-epic-orchestral-battle-music.mp3",
+      "mood": "epico",
+      "titulo": "dragon-castle-epic-orchestral-battle-music",
+      "duracion_s": 161.8,
+      "lufs": -5,
+      "drop_s": 116.5,
+      "energia_media": 0.346,
+      "licencia": null
+    },
+    {
+      "archivo": "epico/faithful-mission.mp3",
+      "mood": "epico",
+      "titulo": "faithful-mission",
+      "duracion_s": 152.4,
+      "lufs": -11.1,
+      "drop_s": 102,
+      "energia_media": 0.194,
+      "licencia": null
+    },
+    {
+      "archivo": "epico/free-cinematic-action-background-music-no-copyright-cinemati.mp3",
+      "mood": "epico",
+      "titulo": "free-cinematic-action-background-music-no-copyright-cinemati",
+      "duracion_s": 95.1,
+      "lufs": -10.2,
+      "drop_s": 13.5,
+      "energia_media": 0.144,
+      "licencia": null
+    },
+    {
+      "archivo": "epico/journeyman-aakash-gandhi.mp3",
+      "mood": "epico",
+      "titulo": "journeyman-aakash-gandhi",
+      "duracion_s": 140.3,
+      "lufs": -13.9,
+      "drop_s": 86.5,
+      "energia_media": 0.137,
+      "licencia": null
+    },
+    {
+      "archivo": "groove/dj-quads-blushes.mp3",
+      "mood": "groove",
+      "titulo": "dj-quads-blushes",
+      "duracion_s": 168.1,
+      "lufs": -11.3,
+      "drop_s": 96,
+      "energia_media": 0.182,
+      "licencia": null
+    },
+    {
+      "archivo": "groove/marty-gots-a-plan.mp3",
+      "mood": "groove",
+      "titulo": "marty-gots-a-plan",
+      "duracion_s": 168,
+      "lufs": -20.8,
+      "drop_s": 137,
+      "energia_media": 0.041,
+      "licencia": {
+        "artista": "Kevin MacLeod",
+        "fuente": "https://incompetech.com",
+        "atribucion": "\"\"\"Marty Gots a Plan\"\" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 · http://creativecommons.org/licenses/by/4.0/\"",
+        "content_id": "no"
+      }
+    },
+    {
+      "archivo": "groove/she-share-story-instrumental.mp3",
+      "mood": "groove",
+      "titulo": "she-share-story-instrumental",
+      "duracion_s": 85.9,
+      "lufs": -8.9,
+      "drop_s": 10,
+      "energia_media": 0.292,
+      "licencia": null
+    },
+    {
+      "archivo": "groove/the-happy-troll-no-copyright-music.mp3",
+      "mood": "groove",
+      "titulo": "the-happy-troll-no-copyright-music",
+      "duracion_s": 194.4,
+      "lufs": -12.7,
+      "drop_s": 161.5,
+      "energia_media": 0.156,
+      "licencia": null
+    },
+    {
+      "archivo": "groove/upbeat-indie-rock-by-infraction-holiday.mp3",
+      "mood": "groove",
+      "titulo": "upbeat-indie-rock-by-infraction-holiday",
+      "duracion_s": 128,
+      "lufs": -7.6,
+      "drop_s": 64,
+      "energia_media": 0.243,
+      "licencia": null
+    },
+    {
+      "archivo": "lofi/bloom.mp3",
+      "mood": "lofi",
+      "titulo": "bloom",
+      "duracion_s": 137.4,
+      "lufs": -9,
+      "drop_s": 75.5,
+      "energia_media": 0.227,
+      "licencia": null
+    },
+    {
+      "archivo": "lofi/hensonn-sahara.mp3",
+      "mood": "lofi",
+      "titulo": "hensonn-sahara",
+      "duracion_s": 171.2,
+      "lufs": -5.9,
+      "drop_s": 35.5,
+      "energia_media": 0.322,
+      "licencia": null
+    },
+    {
+      "archivo": "synthwave/heavy-rock-sport-power-by-infraction.mp3",
+      "mood": "synthwave",
+      "titulo": "heavy-rock-sport-power-by-infraction",
+      "duracion_s": 120,
+      "lufs": -6.4,
+      "drop_s": 58,
+      "energia_media": 0.242,
+      "licencia": null
+    },
+    {
+      "archivo": "synthwave/neffex-tell-me-that-i-can-instrumental.mp3",
+      "mood": "synthwave",
+      "titulo": "neffex-tell-me-that-i-can-instrumental",
+      "duracion_s": 176.9,
+      "lufs": -7.4,
+      "drop_s": 114.5,
+      "energia_media": 0.323,
+      "licencia": null
+    },
+    {
+      "archivo": "synthwave/space-pirates.mp3",
+      "mood": "synthwave",
+      "titulo": "space-pirates",
+      "duracion_s": 165.9,
+      "lufs": -6.9,
+      "drop_s": 65,
+      "energia_media": 0.304,
+      "licencia": null
+    },
+    {
+      "archivo": "synthwave/sport-car-rock-by-infraction.mp3",
+      "mood": "synthwave",
+      "titulo": "sport-car-rock-by-infraction",
+      "duracion_s": 117,
+      "lufs": -6.7,
+      "drop_s": 68.5,
+      "energia_media": 0.202,
+      "licencia": null
+    },
+    {
+      "archivo": "synthwave/sport-game-rock-by-mokka-fast-car.mp3",
+      "mood": "synthwave",
+      "titulo": "sport-game-rock-by-mokka-fast-car",
+      "duracion_s": 117,
+      "lufs": -6.4,
+      "drop_s": 78,
+      "energia_media": 0.293,
+      "licencia": null
+    },
+    {
+      "archivo": "synthwave/sport-racing-rock-by-infraction-hot-energy.mp3",
+      "mood": "synthwave",
+      "titulo": "sport-racing-rock-by-infraction-hot-energy",
+      "duracion_s": 141,
+      "lufs": -6.2,
+      "drop_s": 85,
+      "energia_media": 0.307,
+      "licencia": null
+    },
+    {
+      "archivo": "tension/inception-aakash-gandhi.mp3",
+      "mood": "tension",
+      "titulo": "inception-aakash-gandhi",
+      "duracion_s": 162.2,
+      "lufs": -15.1,
+      "drop_s": 148.5,
+      "energia_media": 0.145,
+      "licencia": null
+    },
+    {
+      "archivo": "tension/inescapable.mp3",
+      "mood": "tension",
+      "titulo": "inescapable",
+      "duracion_s": 144,
+      "lufs": -13.9,
+      "drop_s": 31,
+      "energia_media": 0.14,
+      "licencia": null
+    },
+    {
+      "archivo": "tension/prolly-my-spookiest-beat.mp3",
+      "mood": "tension",
+      "titulo": "prolly-my-spookiest-beat",
+      "duracion_s": 125,
+      "lufs": -7.5,
+      "drop_s": 92.5,
+      "energia_media": 0.366,
+      "licencia": null
+    },
+    {
+      "archivo": "tension/repulsive-forgotten.mp3",
+      "mood": "tension",
+      "titulo": "repulsive-forgotten",
+      "duracion_s": 202.1,
+      "lufs": -11.3,
+      "drop_s": 10,
+      "energia_media": 0.138,
+      "licencia": null
+    },
+    {
+      "archivo": "tension/spiral.mp3",
+      "mood": "tension",
+      "titulo": "spiral",
+      "duracion_s": 160.6,
+      "lufs": -12.2,
+      "drop_s": 68.5,
+      "energia_media": 0.181,
+      "licencia": null
+    }
+  ]
+}
