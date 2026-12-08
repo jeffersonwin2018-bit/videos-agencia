@@ -1,0 +1,11 @@
+{
+  "usuarios": [
+    {
+      "usuario": "jefferson",
+      "rol": "admin",
+      "salt": "0382d28735795b2b5fd15f8695143ac4",
+      "iter": 150000,
+      "hash": "dc0182193a5ea44ab18e558d573086f8fe092bcf6d97603612d095ad62a52722"
+    }
+  ]
+}

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Xapiensys · Equipo</title>
+<meta name="claude:search" content="Panel interno de equipo con inicio de sesión estilo arcade synthwave. Muestra un tablero de guiones de video por etapas, una ficha de cada guion con ganchos, beats y una puerta de calidad puntuable, un teleprompter para grabar la voz, una máquina de ganchos y un diagnóstico de métricas. Parecido a un tablero kanban dentro de un juego retro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&family=Press+Start+2P&display=swap">
+<style>
+/* VOICE: sala de máquinas de un estudio pequeño: directo, juguetón, nada corporativo.
+   IDEA: una máquina arcade del equipo: login = pantalla de "insert coin", trabajo = niveles.
+   PICTURE: sol synthwave rayado + rejilla neón + robot Xapiensys en el login; HUD con el gato pixel.
+   COLOUR and TYPE: noche morada, rosa neón, coral Xapiensys, ámbar de los ojos del gato. Archivo Black / Inter / Press Start 2P solo en el HUD.
+   LAYOUT: HUD fijo arriba, pestañas que envuelven, tablero de columnas por etapa, ficha a una columna en móvil. */
+:root{color-scheme:dark;--bg:#160a2b;--bg2:#21103f;--card:#2a1550;--line:#4a2a7a;--ink:#f6eeff;--mut:#bba8dc;--pink:#ff3d8b;--coral:#ff6b57;--amber:#ffb000;--ok:#3ee08f;--bad:#ff4d4d;--gran:#7a1f3d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(22px,3vw,30px)}h3{font-size:19px}
+.px{font-family:"Press Start 2P",monospace;font-size:12px;line-height:1.6}
+a{color:var(--amber)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg2);padding:8px 14px;font-weight:600}
+button:hover{border-color:var(--pink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn-hot{background:var(--pink);border-color:var(--pink);color:#1a0010}
+.btn-amb{background:var(--amber);border-color:var(--amber);color:#241500}
+input,select,textarea{font-size:16px;background:#12072a;border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.hide{display:none!important}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:13px}
+code{background:#12072a;padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+blockquote{margin:0 0 1em;padding:10px 14px;border-left:4px solid var(--amber);background:#2a1a10;border-radius:0 10px 10px 0}
+
+/* ---------- LOGIN ---------- */
+#login{min-height:100dvh;display:grid;place-items:center;position:relative;overflow:hidden;padding:24px}
+.sky{position:absolute;inset:0;background:linear-gradient(#0d0420 0%,#2b0b4d 45%,#5a1250 62%,#160a2b 62.2%)}
+.sun{position:absolute;left:50%;top:22%;width:min(70vw,420px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+  background:linear-gradient(#ffd23f,#ff6b57 55%,#ff3d8b);
+  -webkit-mask:repeating-linear-gradient(#000 0 14px,transparent 14px 20px) bottom/100% 45% no-repeat,linear-gradient(#000,#000) top/100% 56% no-repeat;
+  mask:repeating-linear-gradient(#000 0 14px,transparent 14px 20px) bottom/100% 45% no-repeat,linear-gradient(#000,#000) top/100% 56% no-repeat;
+  filter:drop-shadow(0 0 40px #ff3d8b88)}
+.grid{position:absolute;left:-50%;right:-50%;bottom:0;height:38%;transform:perspective(300px) rotateX(60deg);transform-origin:top;
+  background:linear-gradient(transparent 0 calc(100% - 2px),#ff3d8b 0) 0 0/100% 40px,linear-gradient(90deg,transparent 0 calc(100% - 2px),#ff3d8b 0) 0 0/60px 100%;
+  animation:run 1.2s linear infinite;opacity:.8}
+@keyframes run{to{background-position:0 40px,0 0}}
+.crt{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0003 2px 4px)}
+.cab{position:relative;z-index:2;width:min(440px,100%);display:grid;gap:16px;justify-items:center;text-align:center}
+.robot{width:150px;height:170px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.eye{animation:blink 4s infinite}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.ant{animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.25}}
+.logo{font-family:"Archivo Black";font-size:clamp(34px,8vw,52px);line-height:1;letter-spacing:.02em;color:#fff;text-shadow:0 0 18px #ff3d8b,4px 4px 0 #7a1f3d}
+.logo b{color:var(--coral)}
+form.panel{width:100%;background:#160a2bdd;border:2px solid var(--pink);border-radius:16px;padding:20px;display:grid;gap:12px;box-shadow:0 0 30px #ff3d8b55;text-align:left}
+form.panel label{display:grid;gap:4px;font-weight:600;font-size:14px;color:var(--mut)}
+.start{animation:flash 1s steps(2) infinite}@keyframes flash{50%{opacity:.35}}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.err{color:var(--bad);min-height:1.6em}
+
+/* ---------- HUD + APP ---------- */
+#app{min-height:100dvh;background:radial-gradient(1200px 500px at 80% -10%,#3a0f5a,transparent),var(--bg)}
+.hud{position:sticky;top:0;z-index:20;background:#12072aee;backdrop-filter:blur(6px);border-bottom:2px solid var(--line);padding:10px max(4vw,14px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.who{display:flex;gap:10px;align-items:center}
+.who svg{width:44px;height:37px;image-rendering:pixelated;background:#2a1550;border:2px solid var(--amber);border-radius:6px}
+.bar{height:12px;width:140px;background:#000;border:2px solid var(--mut);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--pink));transition:width .6s}
+.hearts{font-size:20px;letter-spacing:2px}
+.hud .sp{flex:1}
+nav.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px max(4vw,14px)}
+nav.tabs a{text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+nav.tabs a[aria-current=page]{background:var(--pink);border-color:var(--pink);color:#1a0010}
+main{padding:8px max(4vw,14px) 64px;max-width:1400px;margin:0 auto}
+.lead{color:var(--mut);max-width:70ch;margin-top:-.2em}
+
+/* tablero */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.col{background:#1c0d38;border:2px solid var(--line);border-radius:14px;padding:10px;scroll-snap-align:start;display:grid;align-content:start;gap:10px;min-height:220px}
+.col h3{display:flex;justify-content:space-between;font-size:15px;font-family:"Press Start 2P";font-size:11px;color:var(--amber);margin:4px 2px 6px}
+.cart{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}
+.cart:hover{border-color:var(--pink)}
+.cart a.t{color:var(--ink);text-decoration:none;font-weight:800;line-height:1.25}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.chip.j{border-color:var(--amber);color:var(--amber)}.chip.x{border-color:var(--coral);color:var(--coral)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.no{border-color:var(--bad);color:var(--bad)}.chip.ed{border-color:var(--pink);color:var(--pink)}
+.mv{display:flex;gap:6px}.mv button{flex:1;min-height:40px;padding:4px}
+
+/* ficha */
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin:8px 0 16px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.sec{background:#1c0d38;border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 16px}
+.meta div{display:grid}.meta span{color:var(--mut);font-size:13px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.steps button{min-height:40px;font-size:14px}
+.steps button.on{background:var(--amber);border-color:var(--amber);color:#241500}
+.hooks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.hook{border:2px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;background:var(--card)}
+.hook .v{font-family:"Press Start 2P";font-size:12px;color:var(--pink)}
+[contenteditable=true]{border-radius:6px;background:#12072a;padding:4px 6px;cursor:text}
+.edited{box-shadow:inset 3px 0 0 var(--pink)}
+.beats td:nth-child(3){min-width:240px;font-weight:600}
+.spk{color:var(--amber);font-weight:800}
+.gate{display:grid;gap:8px}
+.grow{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.grow small{display:block;color:var(--mut)}
+.seg{display:flex;gap:4px}.seg button{width:44px;padding:0}
+.seg button.on{background:var(--pink);border-color:var(--pink);color:#1a0010}
+.score{font-family:"Archivo Black";font-size:clamp(40px,8vw,64px);line-height:1}
+.verdict{font-weight:800}
+.md h2{font-size:22px;margin-top:1.2em}.md h3{margin-top:1em}.md table{margin:.6em 0 1em}
+
+/* ganchos */
+.slot{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.reel{font-family:"Archivo Black";font-size:clamp(24px,4vw,34px);min-height:2.4em;display:grid;place-items:center;text-align:center;background:#000;border:3px solid var(--amber);border-radius:14px;padding:12px;color:var(--amber);text-shadow:0 0 12px #ffb00088}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.checks li::before{content:"■ ";color:var(--mut)}.checks li.ok::before{color:var(--ok)}.checks li.no::before{color:var(--bad)}
+.bank{display:grid;gap:8px}
+
+/* toast + prompter */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(160%);opacity:0;pointer-events:none;z-index:60;background:#000;border:3px solid var(--amber);border-radius:12px;padding:12px 18px;text-align:center;transition:transform .35s;max-width:92vw}
+#toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+#toast b{display:block;color:var(--amber)}
+#tp{position:fixed;inset:0;z-index:50;background:#05010c;display:grid;grid-template-rows:auto 1fr auto}
+#tp .top,#tp .bot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:#12072a}
+#tp .view{position:relative;overflow:hidden}
+#tp .view::after{content:"";position:absolute;left:0;right:0;top:38%;height:3px;background:#ff3d8b55;pointer-events:none}
+#tpText{position:absolute;left:0;right:0;padding:0 max(6vw,18px);font:800 clamp(30px,6vw,58px)/1.35 Inter,sans-serif;will-change:transform}
+#tpText p{margin:0 0 .9em;opacity:.35;transition:opacity .2s}
+#tpText p.cur{opacity:1}
+#tpText .beat{font:12px "Press Start 2P";color:var(--pink);display:block;margin-bottom:.4em}
+#tpCount{position:absolute;inset:0;display:grid;place-items:center;font:clamp(90px,20vw,180px) "Archivo Black";color:var(--amber)}
+.clock{font-family:"Press Start 2P";font-size:13px}
+@media (max-width:600px){
+  .hud{gap:8px}.bar{width:96px}
+  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.4em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.4em;white-space:normal;color:var(--mut);font-size:12px}
+  .stack td:empty{display:none}
+  .beats thead{display:none}.beats tr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .beats td{border:0;padding:2px 0;min-width:0!important}.beats td:nth-child(1){font:12px "Press Start 2P";color:var(--pink)}.beats td:nth-child(2){color:var(--mut)}
+  .beats td:nth-child(n+3){grid-column:1/-1}.beats td:nth-child(3){font-size:17px}.beats td:nth-child(n+4){font-size:13px;color:var(--mut)}
+  .beats td:nth-child(n+4)::before{content:attr(data-l) ": ";font-weight:700;color:var(--ink)}.beats td:empty{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section id="login">
+  <div class="sky"></div><div class="sun"></div><div class="grid"></div><div class="crt"></div>
+  <div class="cab">
+    <svg class="robot" viewBox="0 0 150 170" aria-label="Robot de Xapiensys">
+      <line x1="75" y1="8" x2="75" y2="26" stroke="#bba8dc" stroke-width="4"/>
+      <circle class="ant" cx="75" cy="8" r="7" fill="#ff6b57"/>
+      <rect x="22" y="26" width="106" height="76" rx="12" fill="#2a2140" stroke="#bba8dc" stroke-width="4"/>
+      <rect x="32" y="36" width="86" height="56" rx="6" fill="#05010c"/>
+      <g class="eye" style="transform-origin:58px 62px"><rect x="48" y="52" width="20" height="20" rx="3" fill="#fff" filter="drop-shadow(0 0 6px #fff)"/></g>
+      <g class="eye" style="transform-origin:92px 62px"><rect x="82" y="52" width="20" height="20" rx="3" fill="#fff" filter="drop-shadow(0 0 6px #fff)"/></g>
+      <rect x="62" y="102" width="26" height="10" fill="#4a2a7a"/>
+      <rect x="30" y="112" width="90" height="54" rx="14" fill="#7a1f3d"/>
+      <path d="M62 126 L88 152 M88 126 L62 152" stroke="#ff6b57" stroke-width="9" stroke-linecap="round"/>
+    </svg>
+    <div class="logo">XAPIEN<b>SYS</b></div>
+    <div class="px start">ZONA DE EQUIPO · PRESIONA START</div>
+    <form class="panel" id="loginForm" autocomplete="on">
+      <label>Usuario<input id="lu" name="username" autocomplete="username" required></label>
+      <label>Contraseña<input id="lp" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn-hot px" type="submit" style="font-size:13px">▶ START</button>
+      <div class="err px" id="lerr" role="alert"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<section id="app" class="hide">
+  <header class="hud">
+    <div class="who"><svg id="cat" viewBox="0 0 12 10" aria-hidden="true"></svg>
+      <div><div class="px" id="hudName">ADMIN · LV 1</div><div class="bar" title="Experiencia"><i id="xpBar" style="width:0"></i></div></div></div>
+    <div><div class="px" style="font-size:10px;color:var(--mut)">META SEMANAL</div><div class="hearts" id="hearts" aria-label="Videos publicados esta semana"></div></div>
+    <div class="sp"></div>
+    <button id="muteBtn" aria-label="Sonido">♪ ON</button>
+    <button id="logout">Salir</button>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="view"></main>
+</section>
+
+<!-- ============ TELEPROMPTER ============ -->
+<section id="tp" class="hide" aria-label="Teleprompter">
+  <div class="top">
+    <strong id="tpTitle" style="flex:1"></strong>
+    <label class="px" style="font-size:10px">GANCHO <select id="tpHook" style="width:auto;min-width:70px"></select></label>
+    <button id="tpClose">✕ Cerrar</button>
+  </div>
+  <div class="view" id="tpView"><div id="tpText"></div><div id="tpCount" class="hide"></div></div>
+  <div class="bot">
+    <button class="btn-hot" id="tpPlay">▶ Grabar</button>
+    <button id="tpRestart">↺</button>
+    <button id="tpSlow">− lento</button><span class="clock" id="tpWps"></span><button id="tpFast">+ rápido</button>
+    <span class="sp" style="flex:1"></span><span class="clock" id="tpClock">00:00</span>
+  </div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const DATA = {"generado":"2026-12-08T17:15:11.027Z","guiones":[{"file":"2026-12-jefferson-tres-ias-una-web.md","titulo":"Le pedí la misma web a tres IAs","meta":{"id":"JeffersonTresIAsUnaWeb","marca":"jefferson","pilar":"J2","objetivo":"alcance","formato":"C","duracion_objetivo_s":"48","palabras":"~115","voz":"jefferson","envio":"Se lo manda al amigo que dice 'para qué pagas una web si la IA te la hace'","cta":"¿Cuál contratarías tú? ¿O la harías a mano?","puntaje_puerta":"13/20","estado":"idea"},"intro":"> **Bloqueado por G5.** Este guion depende de una prueba que todavía no existe. Los `[RESULTADO]` se rellenan solo con lo que pase de verdad, con capturas reales (formato E dentro de la arena). Si el resultado sale aburrido (las tres lo hacen bien), el video cambia de ángulo, no se maquilla.","ganchos":[{"var":"A","familia":"Prueba en curso","voz":"Le pedí la misma web a tres IAs. Una [RESULTADO más llamativo].","pantalla":"3 IAs · 1 web","cuadro":"Arena pixel, 3 luchadores-monitor, \"ROUND 1\""},{"var":"B","familia":"Contracorriente","voz":"\"La IA ya hace webs.\" Sí. Te enseño cuáles funcionan.","pantalla":"¿Funcionan de verdad?","cuadro":"Celular con 3 webs lado a lado"},{"var":"C","familia":"Número que no cuadra","voz":"Tres IAs, una pollería y [N] minutos.","pantalla":"[N] MIN","cuadro":"Cronómetro + pollo a la brasa pixel"}],"beats":[{"n":"1","t":"0–3","voz":"GANCHO","pantalla":"","visual":"Arena, 3 luchadores","camara":"push-in","sfx":"riser","enfasis":""},{"n":"2","t":"3–7","voz":"Mismo pedido: menú, WhatsApp, ubicación. Para una pollería de Villa El Salvador.","pantalla":"El pedido","visual":"Pergamino pixel con el prompt","camara":"paneo vertical","sfx":"whoosh","enfasis":"pollería"},{"n":"3","t":"7–15","voz":"ROUND 1 — ¿Abre bien en celular? [RESULTADO]","pantalla":"ROUND 1/3","visual":"Capturas reales en mockup de celular","camara":"punch-in al fallo","sfx":"golpe","enfasis":"celular"},{"n":"4","t":"15–23","voz":"Pero el cliente no lee, escribe. ROUND 2 — el botón de WhatsApp. [RESULTADO]","pantalla":"ROUND 2/3","visual":"Dedo tocando el botón (grabación real)","camara":"zoom al botón","sfx":"beam / fail","enfasis":"WhatsApp"},{"n":"5","t":"23–31","voz":"Entonces, ¿quién la publica? ROUND 3 — subirla a internet sin saber código. [RESULTADO]","pantalla":"ROUND 3/3","visual":"Barra de vida de cada IA bajando","camara":"sacudida en el KO","sfx":"KO","enfasis":"publica"},{"n":"6","t":"31–38","voz":"**Tabla final**: [ganadora], [segunda], [tercera]. Tiempo y costo de cada una.","pantalla":"RESULTADOS","visual":"**Tarjeta-dato** con fuente/fecha de la prueba (momento compartible)","camara":"estático","sfx":"monedas","enfasis":"[ganadora]"},{"n":"7","t":"38–44","voz":"Remate: lo que ninguna hizo [p. ej. \"ninguna puso a la pollería en Google\"].","pantalla":"","visual":"Callback al pedido del beat 2 con el punto que quedó sin cumplir en rojo","camara":"push-in","sfx":"glitch","enfasis":"ninguna"},{"n":"8","t":"44–48","voz":"¿Cuál contratarías tú? ¿O la harías a mano?","pantalla":"","visual":"Caja de comentario pixel","camara":"zoom suave","sfx":"tecleo","enfasis":""}],"fuentes":[{"dato":"Todos los resultados","fuente":"Prueba propia, con fecha y capturas","verificado":"Pendiente"},{"dato":"Precios de cada herramienta","fuente":"Página de precios oficial de cada una","verificado":"Pendiente"}],"puerta":{"G1":2,"G2":1,"G3":2,"G4":2,"G5":0,"G6":2,"G7":1,"G8":1,"G9":1,"G10":1},"notasPuerta":["G5: hacer la prueba. Sin eso no hay video.","G2: el dolor es tibio para quien no tiene negocio. Si la prueba revela un fallo concreto (el botón de WhatsApp no funciona, no carga en celular), subirlo al gancho.","G8: la arena ya existe (`ArenaDemo`); el costo extra es grabar pantallas reales. Vale la pena: es lo que vuelve creíble el video.","Puente a Xapiensys: el remate (beat 7) apunta a lo que ninguna IA resuelve sola. Sin decir \"contrátame\"."],"extras":[{"titulo":"La prueba (hacer antes de escribir la versión final)","cuerpo":"- Mismo prompt exacto para las 3 herramientas: \"Web de una pollería en Villa El Salvador: menú con precios, botón de WhatsApp, ubicación y horario. Que cargue bien en celular.\"\n- Medir lo mismo en las tres: ¿abre en celular?, ¿el botón de WhatsApp funciona?, ¿se puede publicar sin saber programar?, tiempo hasta tener algo usable, costo.\n- Guardar capturas y grabación de pantalla en `public/images/` y `public/video/`."}]},{"file":"2026-12-xapiensys-no-sale-en-google.md","titulo":"La pollería que no sale en Google","meta":{"id":"XapiensysNoSaleEnGoogle","marca":"xapiensys","pilar":"X1","objetivo":"confianza","formato":"A","duracion_objetivo_s":"48","palabras":"130","voz":"jefferson","envio":"Se lo manda al dueño de un local que conoce, porque 'esto te pasa a ti'","cta":"¿Tu negocio sale en Google? Búscalo y dime en qué puesto.","puntaje_puerta":"18/20","estado":"aprobado"},"intro":"","ganchos":[{"var":"A","familia":"Situación reconocible","voz":"DUEÑO: \"Busqué 'pollería en Villa El Salvador'… y salió la de mi competencia.\"","pantalla":"\"¿Y la tuya?\"","cuadro":"Celular con buscador, resultado de \"Pollería El Rival\" brillando; dueño con cara de shock"},{"var":"B","familia":"Pérdida concreta","voz":"ROBOT: \"Tu pollería pierde pedidos cada noche. Y no es por el pollo.\"","pantalla":"\"No es el pollo.\"","cuadro":"Pollo a la brasa girando + contador de pedidos bajando en rojo"},{"var":"C","familia":"Contracorriente","voz":"ROBOT: \"No necesitas una web. Necesitas que te encuentren.\"","pantalla":"\"Web ≠ que te encuentren\"","cuadro":"Robot frente a una web bonita… con 0 visitas en un contador"}],"beats":[{"n":"1","t":"0–3","voz":"DUEÑO: Busqué \"pollería en Villa El Salvador\"… y salió la de mi competencia.","pantalla":"¿Y la tuya?","visual":"Celular gigante, lista de resultados, el rival arriba","camara":"push-in al celular","sfx":"tecleo + \"ding\"","enfasis":"competencia"},{"n":"2","t":"3–5","voz":"ROBOT: ¿Y la tuya? / DUEÑO: Ni en la segunda página.","pantalla":"","visual":"Corte a robot (cabeza-monitor, ojos entrecerrados) → dueño hundido","camara":"corte seco, punch-in","sfx":"glitch suave","enfasis":"segunda"},{"n":"3","t":"5–8","voz":"DUEÑO: Pero tengo Facebook. Mil likes.","pantalla":"👍 1000","visual":"Dueño orgulloso, likes flotando","camara":"zoom out","sfx":"monedas","enfasis":"Facebook"},{"n":"4","t":"8–11","voz":"ROBOT: Google no busca likes. Busca tu ficha.","pantalla":"","visual":"Los likes se apagan; aparece una ficha vacía en gris","camara":"paneo lateral","sfx":"power-down","enfasis":"ficha"},{"n":"5","t":"11–14","voz":"DUEÑO: ¿Qué ficha? / ROBOT: Tu Perfil de Empresa. Es gratis.","pantalla":"GRATIS","visual":"Ficha de negocio flotando, sello \"GRATIS\"","camara":"punch-in en \"gratis\"","sfx":"sello","enfasis":"gratis"},{"n":"6","t":"14–18","voz":"DUEÑO: ¿Gratis? ¿Y por qué no salgo? / ROBOT: Porque nadie la llenó. O la llenó tu sobrino… con el número equivocado.","pantalla":"","visual":"Ficha con teléfono tachado en rojo; sobrino-gato silbando al fondo","camara":"rotación ligera","sfx":"risa corta / \"fail\"","enfasis":"sobrino"},{"n":"7","t":"18–25","voz":"ROBOT: Google ordena por tres cosas: qué tanto encajas con lo que buscan, qué tan cerca estás y qué tan conocido eres.","pantalla":"1. Relevancia · 2. Distancia · 3. Prominencia","visual":"**Tarjeta-dato** (momento compartible): 3 barras que se llenan","camara":"estático, tarjeta limpia","sfx":"beam ×3","enfasis":"tres"},{"n":"8","t":"25–29","voz":"ROBOT: Horario real, fotos, dirección exacta y reseñas respondidas. Eso lo decides tú.","pantalla":"✅ horario ✅ fotos ✅ dirección ✅ reseñas","visual":"Checklist que se marca sola","camara":"push-in lento","sfx":"sparkle ×4","enfasis":"decides"},{"n":"9","t":"29–33","voz":"DUEÑO: O sea, la de mi competencia no es mejor pollería… / ROBOT: Solo llenó la ficha.","pantalla":"","visual":"Dueño mira el cartel del rival; el rival sonríe","camara":"corte a 2 planos","sfx":"—","enfasis":"ficha"},{"n":"10","t":"33–38","voz":"DUEÑO (días después, busca otra vez): \"Pollería en Villa El Salvador\"… Ahora sí salgo yo.","pantalla":"3 DÍAS DESPUÉS","visual":"**Callback** del beat 1: mismo celular, ahora su pollería arriba, glow dorado","camara":"mismo push-in del inicio","sfx":"power-up","enfasis":"salgo"},{"n":"11","t":"38–42","voz":"ROBOT: ¿Tu negocio sale en Google? Búscalo y dime en qué puesto.","pantalla":"¿En qué puesto sales?","visual":"Caja de comentario tecleándose","camara":"zoom suave","sfx":"tecleo","enfasis":"puesto"}],"fuentes":[{"dato":"El Perfil de Empresa de Google es gratis","fuente":"[Google Business Profile](https://www.google.com/business/)","verificado":"Revisar antes de grabar"},{"dato":"Los resultados locales se ordenan por relevancia, distancia y prominencia; ayudan datos completos, horario, fotos y responder reseñas","fuente":"[Ayuda de Google: mejorar tu posicionamiento local](https://support.google.com/business/answer/7091)","verificado":"Revisar antes de grabar"},{"dato":"\"3 días después\"","fuente":"Recurso de ficción del sketch. La verificación real puede tardar más; no prometerlo como plazo","verificado":"—"}],"puerta":{"G1":2,"G2":2,"G3":2,"G4":2,"G5":2,"G6":2,"G7":2,"G8":2,"G9":1,"G10":1},"notasPuerta":["G9: 130 palabras está al límite. Si al leerlo en voz alta pasa de 50 s, cortar primero el beat 6 (el chiste del sobrino, −17 palabras) y luego el beat 8; la tarjeta-dato (beat 7) no se toca.","G10: el beat 7 es la frase más larga; si suena a manual, reducir a \"Google mira tres cosas: si encajas, si estás cerca y si te conocen.\"","No usar el logo de Google: buscador genérico dibujado en Remotion."],"extras":[{"titulo":"Texto del post","cuerpo":"- Descripción: La de tu competencia no es mejor. Solo llenó la ficha. ¿En qué puesto sale tu negocio?\n- Comentario fijado: Si no sabes por qué no sales, comenta FICHA y te digo qué le falta a la tuya. Gratis.\n- Hashtags: #VillaElSalvador #NegociosLima #Emprendedores #GoogleMaps"}]}],"ganchosBanco":[{"familia":"Contraste extremo","plantilla":"\"[Origen humilde]. Hoy [resultado enorme].\"","ejemplo":"\"Lavaba platos en un Denny's. Hoy su empresa vale más que Japón.\""},{"familia":"Pérdida concreta","plantilla":"\"Tu [negocio] está perdiendo [X] por [causa invisible].\"","ejemplo":"\"Tu pollería pierde pedidos cada noche y no lo sabes.\""},{"familia":"Prueba en curso","plantilla":"\"Le di [tarea] a [N] [herramientas]. Una [resultado inesperado].\"","ejemplo":"\"Le pedí la misma web a tres IAs. Una ni siquiera abrió.\""},{"familia":"Contracorriente","plantilla":"\"[Creencia común] está mal. [Razón en 5 palabras].\"","ejemplo":"\"No necesitas una web. Necesitas que te encuentren.\""},{"familia":"Situación reconocible","plantilla":"Cita textual de algo que el espectador escuchó ayer","ejemplo":"\"—¿Tienes página web? —Tengo Facebook.\""},{"familia":"Número que no cuadra","plantilla":"\"[Cifra] por [cosa absurda].\"","ejemplo":"\"Ochenta soles al mes por una web que nadie visita.\""},{"familia":"Error propio","plantilla":"\"Perdí [X] haciendo [Y]. Esto aprendí.\"","ejemplo":"\"Perdí un cliente por responder en dos horas.\""}],"puertaCriterios":[{"id":"G1","nombre":"Gancho 0–2 s","c0":"Contexto o saludo","c1":"Interesante pero tibio","c2":"Conflicto/contraste que se entiende en silencio"},{"id":"G2","nombre":"Dolor o deseo concreto","c0":"Abstracto (\"la tecnología\")","c1":"Genérico","c2":"Algo que el público vivió esta semana"},{"id":"G3","nombre":"Encaje de marca","c0":"No es pilar","c1":"Pilar forzado","c2":"Pilar claro y objetivo declarado"},{"id":"G4","nombre":"Escalada","c0":"Lista de datos","c1":"Algo de tensión","c2":"Cadena pero/entonces con re-gancho cada 6–10 s"},{"id":"G5","nombre":"Verdad","c0":"Dato sin fuente o inventado","c1":"Fuente débil","c2":"Datos verificados y fuente anotada"},{"id":"G6","nombre":"Momento compartible","c0":"No hay","c1":"Hay pero débil","c2":"Tarjeta o frase que se manda sola"},{"id":"G7","nombre":"Remate","c0":"Se apaga","c1":"Cierra","c2":"Callback o giro que invita a re-ver"},{"id":"G8","nombre":"Factibilidad del motor","c0":"Pide personas realistas o video IA","c1":"Exige mucho render","c2":"Cabe en un formato A–E con lo que ya existe"},{"id":"G9","nombre":"Duración","c0":"> 60 s o \u003c 15 s","c1":"55–60 s","c2":"20–55 s y ≤ 135 palabras"},{"id":"G10","nombre":"Voz de la marca","c0":"Cursi, autopromoción, clichés","c1":"Correcto pero plano","c2":"Seco, directo, con criterio propio"}],"docs":{"sistema":"# Sistema de guiones — motor Claude + Remotion + fal\n\n> Claude: lee este archivo junto con `estilo-y-tono.md`, `guiones-referencia.md` e `ideas-agencia.md` antes de proponer ideas o escribir un guion. Todo guion sale en el formato de `guiones/_plantilla.md` y pasa la **puerta de calidad** (sección 6) antes de gastar voz, imágenes o render.\n\n## 0. Por qué existe este sistema\n\nCada video cuesta: grabación de Jefferson, imágenes fal, 10–20 min de render y 1 de los 1–2 videos posibles por sesión. El sistema mueve el esfuerzo **antes** de producir: se descartan ideas en papel, no en render.\n\nTres verdades de las que parte (fuentes al final):\n\n1. **Lo que decide la distribución es retención + envíos.** Instagram ha señalado como señales principales el tiempo de visualización, likes por alcance y **envíos por alcance** (los envíos pesan más para llegar a no seguidores). YouTube Shorts mide \"visto vs. deslizado\". TikTok, permanencia y repeticiones. Traducción: gancho que frena el dedo, cuerpo que no suelta y **un momento que alguien quiera mandarle a otra persona**.\n2. **Viral ≠ clientes.** El algoritmo optimiza lo que le gusta a más gente, no a la gente que compra. Un video de Jensen Huang puede hacer 200 mil vistas de chicos de 17 años y cero clientes; un sketch sobre \"tu pollería no sale en Google\" puede hacer 4 mil vistas y dos mensajes de dueños de negocio. Por eso **cada video tiene un solo objetivo declarado** (alcance, confianza o conversión) y se mide contra ese objetivo.\n3. **El gancho es la variable más barata de probar.** En Remotion, cambiar los primeros 3 s es cambiar props, no rehacer el video. El sistema produce **2–3 variantes de gancho por guion** y las prueba (sección 8).\n\n## 1. Dos marcas, dos trabajos\n\n| | **Jefferson (@jeffersonluneic · JinfaX)** | **Xapiensys (@jinfaxtech + Facebook)** |\n|---|---|---|\n| Trabajo | Alcance e identidad: que lo conozcan y lo sigan | Confianza y clientes: que un dueño de negocio escriba |\n| Audiencia | Jóvenes y adultos interesados en tech, IA, emprender | Dueños de negocios locales (Lima Sur, Villa El Salvador), 25–55 años |\n| Dónde vive esa audiencia | TikTok, Reels, Shorts | **Facebook** + Reels + TikTok local. No asumir que el dueño de la ferretería está en TikTok |\n| Voz narrativa | Jefferson + gato narrador | Mascota robot Xapiensys + \"cliente\" (sketch) o Jefferson |\n| Mezcla de objetivos | 70% alcance · 25% confianza · 5% conversión | 30% alcance local · 50% confianza · 20% conversión |\n| Puente entre las dos | Bio y comentario fijado apuntan a Xapiensys. 1 de cada ~6 videos personales muestra trabajo real de la agencia (\"construyendo en público\") | Se reutilizan los formatos que funcionen en la personal, adaptados a dolor de negocio |\n\n## 2. Pilares de contenido\n\nCada idea pertenece a **un** pilar. Si no cabe en ninguno, no se hace.\n\n### Jefferson\n| Pilar | Qué es | Formato típico | Objetivo |\n|---|---|---|---|\n| J1. De cero a X | Biografías e historias de empresas tech con datos verificados | D (niveles) | Alcance |\n| J2. IA sin humo | Comparaciones y pruebas reales de herramientas, con resultado y fuente | C (arena) | Alcance + confianza |\n| J3. Construyo en público | Lo que está construyendo, cuánto costó, qué falló (el error como dato) | B (narración) / E (pantalla real) | Confianza |\n| J4. Contracorriente | Una opinión técnica defendible que choca con lo que todos repiten | B / A | Alcance (comentarios) |\n\n### Xapiensys\n| Pilar | Qué es | Formato típico | Objetivo |\n|---|---|---|---|\n| X1. El dolor del local | Situación que el dueño vivió ayer: no sale en Google, pierde pedidos por WhatsApp, cliente que pide \"pásame tu web\" | A (sketch) | Alcance local + confianza |\n| X2. Antes / después real | Web o sistema real rehecho, con captura y resultado medible | E (pantalla real) | Confianza → conversión |\n| X3. Los números | Cuánto cuesta no tener X, comparativa de opciones (sin web vs. plantilla vs. a medida) | C (arena) | Confianza |\n| X4. Demo en 30 s | Una automatización funcionando de verdad (bot que toma pedidos, catálogo, reservas) | E + motion | Conversión |\n| X5. Mito vs. realidad | \"Mi sobrino me la hace\", \"una web cuesta 5 mil\", \"con Facebook basta\" | A / C | Alcance local |\n\n### Formatos del motor\n- **A. Sketch 3D** — diálogo, réplicas de 1–3 s, humor sobre un dolor.\n- **B. Narración 3D** — una voz contando una historia o un dato.\n- **C. Arena gamer** — X vs. Y vs. Z en rounds, con tabla de resultados y fuente.\n- **D. Historia por niveles** — \"de cero a X\", NIVEL N / GAME OVER / LOGRO.\n- **E. Prueba real (nuevo)** — capturas o grabación de pantalla reales animadas en Remotion (mockup de celular/laptop, zoom a la parte que importa, cursor, antes/después con cortina). Para clientes, **una captura real vale más que diez imágenes de IA**: las imágenes fal se reservan para ambientar, nunca para \"probar\" un resultado.\n\n## 3. Anatomía de un guion (30–55 s)\n\nRitmo de voz de Jefferson (habla un poco lento, con pausas): **~2.4 palabras/s**.\n30 s ≈ 70 palabras · 40 s ≈ 95 · 55 s ≈ 130. Si el guion pasa de 135 palabras, se corta, no se acelera.\n\n| Tramo | Tiempo | Trabajo | Regla |\n|---|---|---|---|\n| **1. Gancho** | 0–2 s | Frenar el dedo | Conflicto, contraste o una promesa concreta. Voz, texto en pantalla (3–6 palabras) y primera imagen dicen **lo mismo**. Nada de \"hola\", logo ni contexto |\n| **2. Contexto mínimo** | 2–6 s | Que se entienda de qué va | Una frase. Quién, dónde, qué estaba en juego |\n| **3. Escalada** | 6 s – 75% | Sostener | Cadena **\"pero / entonces\"**, nunca \"y luego\". Cada 6–10 s se abre una pregunta nueva antes de cerrar la anterior (re-gancho). Algo nuevo en pantalla cada ~2 s |\n| **4. Momento compartible** | en el 60–80% | Provocar el envío | El dato, la frase o la tarjeta que alguien le mandaría a otro. Se diseña a propósito (sección 5) |\n| **5. Remate + callback** | últimos 5 s | Cerrar el bucle | Repetir una frase o imagen del inicio con sentido nuevo. Si se puede, que el último cuadro empate con el primero (bucle) |\n| **6. CTA** | último 1–2 s | Siguiente acción | Según objetivo (sección 7). Uno solo |\n\n## 4. Banco de ganchos\n\nSiempre escribir **3 ganchos** por guion, de **familias distintas**, y elegir con la rúbrica.\n\n| Familia | Plantilla | Ejemplo |\n|---|---|---|\n| Contraste extremo | \"[Origen humilde]. Hoy [resultado enorme].\" | \"Lavaba platos en un Denny's. Hoy su empresa vale más que Japón.\" |\n| Pérdida concreta | \"Tu [negocio] está perdiendo [X] por [causa invisible].\" | \"Tu pollería pierde pedidos cada noche y no lo sabes.\" |\n| Prueba en curso | \"Le di [tarea] a [N] [herramientas]. Una [resultado inesperado].\" | \"Le pedí la misma web a tres IAs. Una ni siquiera abrió.\" |\n| Contracorriente | \"[Creencia común] está mal. [Razón en 5 palabras].\" | \"No necesitas una web. Necesitas que te encuentren.\" |\n| Situación reconocible | Cita textual de algo que el espectador escuchó ayer | \"—¿Tienes página web? —Tengo Facebook.\" |\n| Número que no cuadra | \"[Cifra] por [cosa absurda].\" | \"Ochenta soles al mes por una web que nadie visita.\" |\n| Error propio | \"Perdí [X] haciendo [Y]. Esto aprendí.\" | \"Perdí un cliente por responder en dos horas.\" |\n\nReglas del gancho:\n- Concreto mata abstracto: \"pollería en Villa El Salvador\" > \"negocio local\". Nombrar el distrito también ayuda al descubrimiento local.\n- Si el gancho necesita la segunda frase para entenderse, está mal.\n- El texto en pantalla **no** repite la frase completa: la resume o la tensiona (voz: \"Le pedí la misma web a tres IAs\" → texto: \"3 IAs · 1 web · 0 excusas\").\n- Prohibido: preguntas que se responden con \"no\" (\"¿Sabías que…?\"), \"en este video te voy a contar\", clickbait que el video no paga.\n\n## 5. Diseñar el envío (sends)\n\nPregunta obligatoria en cada ficha: **¿a quién se lo mandaría el espectador y por qué?**\n\n- Jefferson: \"a mi amigo que dice que la IA no sirve\", \"a mi pata que quiere emprender\".\n- Xapiensys: \"al dueño del local de la esquina\", \"a mi tío que tiene la ferretería\", \"a mi socio\".\n\nMecanismos que generan envíos: una **tarjeta-dato** limpia (precio, ranking, antes/después) que se entiende sin audio; una **frase citable** de ≤ 10 palabras; una situación tan reconocible que el envío es el chiste (\"esto eres tú\").\n\nRecordatorio: buena parte de la gente ve sin sonido al principio. El gancho y la tarjeta-dato deben funcionar **en silencio** (texto en pantalla + subtítulos).\n\n## 6. Puerta de calidad (antes de producir)\n\nPuntuar 0–2 cada criterio. **Se produce con ≥ 15/20 y sin ningún 0 en G1, G2 o G5.** Entre 12 y 14 se reescribe. Menos de 12, se descarta o vuelve al banco.\n\n| # | Criterio | 0 | 1 | 2 |\n|---|---|---|---|---|\n| G1 | Gancho 0–2 s | Contexto o saludo | Interesante pero tibio | Conflicto/contraste que se entiende en silencio |\n| G2 | Dolor o deseo concreto | Abstracto (\"la tecnología\") | Genérico | Algo que el público vivió esta semana |\n| G3 | Encaje de marca | No es pilar | Pilar forzado | Pilar claro y objetivo declarado |\n| G4 | Escalada | Lista de datos | Algo de tensión | Cadena pero/entonces con re-gancho cada 6–10 s |\n| G5 | Verdad | Dato sin fuente o inventado | Fuente débil | Datos verificados y fuente anotada |\n| G6 | Momento compartible | No hay | Hay pero débil | Tarjeta o frase que se manda sola |\n| G7 | Remate | Se apaga | Cierra | Callback o giro que invita a re-ver |\n| G8 | Factibilidad del motor | Pide personas realistas o video IA | Exige mucho render | Cabe en un formato A–E con lo que ya existe |\n| G9 | Duración | > 60 s o \u003c 15 s | 55–60 s | 20–55 s y ≤ 135 palabras |\n| G10 | Voz de la marca | Cursi, autopromoción, clichés | Correcto pero plano | Seco, directo, con criterio propio |\n\nAdemás, antes de producir: **lectura en voz alta cronometrada** (si Jefferson se traba, se reescribe la frase) y búsqueda web para verificar cada dato.\n\n## 7. CTA según objetivo\n\n| Objetivo | CTA | Ejemplo |\n|---|---|---|\n| Alcance | Pregunta que divide opiniones o pide experiencia | \"¿Cuántos días le darías a tu idea?\" |\n| Confianza | Pregunta sobre su caso o invitación a ver la parte 2 | \"¿Tu negocio sale en Google? Búscalo y dime en qué puesto.\" |\n| Conversión | Palabra clave → mensaje directo con algo de valor gratis | \"Comenta WEB y te mando cómo sale tu negocio en Google, gratis.\" |\n\nReglas: nunca \"sígueme\" como CTA principal. Máximo **1 video de conversión por cada 4 de valor** en Xapiensys. Toda palabra clave debe tener respuesta lista (plantilla de DM y la mini-auditoría gratis definida) **antes** de publicar.\n\n## 8. Producción y prueba de ganchos\n\n1. La ficha define 2–3 ganchos (`hooks[]`). La composición en Remotion recibe el gancho por props: el cuerpo se renderiza una vez y solo cambian los primeros 2–4 s.\n2. Publicar la variante A normal. Probar B (y C) como **Trial Reels** de Instagram (se muestran primero a no seguidores) o en días distintos en Shorts/TikTok.\n3. La variante ganadora se queda como gancho oficial y su familia suma un punto en `contexto/aprendizajes.md`.\n4. Mismo archivo a TikTok, Reels, Shorts y Facebook Reels (cambia solo el texto del post). Cuatro tiradas por el costo de una.\n\n## 9. Medir y aprender\n\nRegistrar cada video en `contexto/registro-videos.md` a las 48 h y a los 7 días. Diagnóstico:\n\n| Síntoma | Problema | Acción |\n|---|---|---|\n| Se van en los primeros 3 s / \"deslizado\" alto en Shorts | Gancho | Cambiar familia de gancho; primer cuadro más claro en silencio |\n| Buena retención a 3 s, caída en la mitad | Escalada | Más \"pero/entonces\", re-gancho antes del segundo 15, cortar contexto |\n| Buena retención, pocos envíos | Momento compartible | Tarjeta-dato más clara; frase citable |\n| Muchas vistas, cero mensajes | Objetivo o audiencia equivocados | Normal en contenido de alcance; si era de conversión, el tema atrae a quien no compra |\n| Pocas vistas, mensajes de dueños | **Funciona**. No es un fracaso | Hacer más de ese pilar |\n\nCada 10 videos: resumir en `contexto/aprendizajes.md` qué familias de gancho, pilares y formatos ganan, y ajustar las mezclas de la sección 1. **Los datos propios mandan sobre este documento.**\n\n## 10. Cadencia realista\n\nCon 1–2 videos por sesión: **3 por semana** (2 Xapiensys + 1 Jefferson) se sostiene; más que eso baja la calidad. Mejor 3 que pasen la puerta que 7 que no. Grabar la voz de 2–3 guiones en una sola sesión de audio.\n\n## Fuentes de la investigación (dic. 2026)\n\n- Señales de Instagram (watch time, likes y envíos por alcance; envíos pesan más para no seguidores): [Social Media Today](https://www.socialmediatoday.com/news/instagram-shares-algorithm-2025/738034/), [Buffer](https://buffer.com/resources//instagram-algorithms/).\n- \"Visto vs. deslizado\" en Shorts y ausencia de un umbral oficial: [YouTube Help](https://support.google.com/youtube/answer/12220281), [Buffer](https://buffer.com/resources/the-creators-guide-to-youtube-shorts-analytics).\n- Gancho visual + hablado + texto alineados (Kallaway, resúmenes de terceros): [SozAI](https://sozai.app/transcript/create-hooks-better-than-99-percent-people/), [Recapio](https://recapio.com/digest/how-to-create-a-killer-hook-impossible-to-skip-by-kallaway).\n- Regla \"pero / entonces\" y bucles abiertos: [SozAI](https://sozai.app/transcript/master-storytelling-beginner-advanced/), [Kitces (Nate Hoskin)](https://kitces.com/wp-content/uploads/2024/04/Nate-Hoskin-Scripting-Process-April-2024-Kitces-Summit.pdf).\n- Vistas ≠ ventas; dar hasta que pidan: [Postiz sobre Hormozi](https://postiz.com/blog/hormozi-2026-audience-growth-playbook), [Shortform](https://www.shortform.com/podcast/episode/the-game-w-alex-hormozi-2026-06-30-episode-summary-how-to-create-content-that-leads-to-buyers-ep-983).\n- Primer tramo como el que más audiencia pierde (documento de producción de MrBeast, autenticidad no confirmada): [Simon Willison](https://simonwillison.net/2024/Sep/15/how-to-succeed-in-mrbeast-production/).\n- Pipelines parecidos (Claude Code + Remotion + TTS): [claude-faceless-shorts-creator](https://github.com/hassancs91/claude-faceless-shorts-creator) (beats como contrato, cuadro 0 = miniatura, QA de cuadros antes de entregar, guardar los medios generados), [short-video-maker](https://unpkg.com/short-video-maker@1.3.0/README.md), [template-prompt-to-video de Remotion](https://github.com/remotion-dev/template-prompt-to-video).\n\n> Los porcentajes de retención que circulan en blogs (p. ej. \"65% a los 3 s\") no tienen metodología publicada. Se usan como orientación; el umbral real sale de nuestro propio registro.\n","aprendizajes":"# Aprendizajes (datos propios)\n\n> Claude: este archivo manda sobre las reglas generales de `sistema-guiones.md` cuando hay datos suficientes (≥ 5 videos comparables). Actualízalo cada 10 videos del registro.\n\n## Familias de gancho\n| Familia | Veces usada | Ganó prueba A/B | Notas |\n|---|---|---|---|\n| Contraste extremo | 0 | 0 | |\n| Pérdida concreta | 0 | 0 | |\n| Prueba en curso | 0 | 0 | |\n| Contracorriente | 0 | 0 | |\n| Situación reconocible | 0 | 0 | |\n| Número que no cuadra | 0 | 0 | |\n| Error propio | 0 | 0 | |\n\n## Pilares y formatos que funcionan\n- (vacío: sin datos todavía)\n\n## Cosas que no repetir\n- (vacío)\n","registro":"# Registro de videos\n\n> Claude: añade una fila por video publicado y complétala a las 48 h y a los 7 días. Diagnóstico según `sistema-guiones.md` §9.\n> Cada 10 filas, resume patrones en `aprendizajes.md`.\n\nMétricas (anotar las que la plataforma dé):\n- **Ret. 3 s** (o \"visto\" en Shorts), **% visto promedio**, **envíos / 1000 alcance**, **guardados**, **comentarios**, **seguidores**, **mensajes de negocio** (leads reales).\n\n| Fecha | id | Marca | Pilar | Obj. | Formato | Gancho (familia/var.) | Red | Vistas 48h | Vistas 7d | Ret. 3s | % visto | Envíos/1k | Coment. | Seguid. | Leads | Diagnóstico | Acción |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| | | | | | | | | | | | | | | | | | |\n","ideas":"# Ideas de la agencia\n\n> Claude: banco de ideas, estado de producción y pendientes.\n\n## Sobre la agencia\n- **Xapiensys:** web, IA, automatización (xapiensys.com). Cliente típico: negocios locales (p. ej. de Villa El Salvador).\n- **INFA Soluciones:** servicios generales (negocio de su papá).\n- **Personal:** @jeffersonluneic (\"JinfaX\").\n- **Objetivo:** vender webs, sistemas y servicios; a futuro monetizar canales.\n\n## Ideas de videos (sin hacer)\n- [ ] **Xapiensys:** \"Le rehice la web a un negocio de Villa El Salvador\" (antes/después).\n- [ ] **INFA:** obra antes/después.\n- [ ] **Sketch cliente vs mascota Xapiensys:** \"¿por qué mi negocio no aparece en Google?\" (plantilla `SketchEjemplo`).\n- [ ] **Arena gamer** \"Sin web vs Plantilla vs A medida\" (demo `ArenaDemo` ya existe; convertir en video de marca).\n- [ ] Más biografías/historias de empresas en formato D (\"de cero a X\").\n\n### Banco nuevo (sistema de guiones, dic. 2026; puntuar con la puerta antes de producir)\n- [x] **X1 · Xapiensys:** \"La pollería que no sale en Google\" → guion en `guiones/2026-12-xapiensys-no-sale-en-google.md` (18/20).\n- [ ] **J2 · Jefferson:** \"Le pedí la misma web a tres IAs\" → esqueleto en `guiones/2026-12-jefferson-tres-ias-una-web.md`. Bloqueado hasta hacer la prueba real.\n- [ ] **X1 · Xapiensys:** \"—¿Tienes web? —Tengo Facebook.\" (sketch, situación reconocible).\n- [ ] **X1 · Xapiensys:** el pedido de WhatsApp que se respondió 2 horas tarde (sketch con contador de tiempo).\n- [ ] **X5 · Xapiensys:** \"Mi sobrino me la hace\" (mito vs. realidad, arena: sobrino vs. plantilla vs. a medida).\n- [ ] **X4 · Xapiensys:** demo de 30 s de un bot que toma pedidos (solo si existe y funciona de verdad).\n- [ ] **J3 · Jefferson:** \"Cuánto me costó hacer este video\" (construyo en público: créditos, render, errores como dato).\n- [ ] **J4 · Jefferson:** opinión técnica contracorriente (definir tema con datos).\n\n## En producción / pendientes\n1. **Jensen Huang** (formato D): preview sin voz ya hecho (57 s). Falta que Jefferson grabe el guion en un solo audio, en orden y con pausas → voz natural → sincronizar → render final.\n2. **Historia de Anthropic:** regrabar el inicio con el nuevo gancho y corregir \"escisión\" y \"depender\" (ver `guiones-referencia.md`). Formato sugerido: narración 3D o por niveles.\n3. **Decidir en qué cuenta se publica primero:** Xapiensys, INFA o la personal.\n\n## Historial de entregas\n| Archivo | Qué es | Estado |\n|---|---|---|\n| `prueba_3D_texto.mp4` | Prueba de 4 s: objeto 3D + texto | Prueba técnica |\n| `Demo 3D lluvia (tu voz).mp4` | 42 s, narración 3D (ciudad bajo la lluvia, el del café en el piso 3, el músico en el piso 5) | Demo formato B |\n| `Voz 1–4 (natural / documental / cine / robot).mp3` | 17 s de su voz con cada preset | Eligió **natural** |\n| `Historia Anthropic - voz natural/documental.mp3` | 2.ª grabación (61 s) procesada | Pendiente de regrabar inicio |\n| `Guion - Jensen Huang (nivel por nivel).md` | Guion ~55 s con datos verificados | Listo para grabar |\n| `Jensen Huang - preview sin voz.mp4` | 57 s, formato D completo sin narración | Esperando su voz |\n| `videos-virales-3d-gamer.skill` | Skill + kit completo (41 archivos) | Versión actual |\n\n## Notas\n- Carpeta de contenido en su PC: `C:\\Users\\jeffe\\OneDrive\\Desktop\\xapiensys redes y infa contenido`.\n- Capacidad realista: 1–2 videos de 30–55 s por sesión (límite: mensajes del plan y tiempo de render).\n"}};
+const USERS = {"usuarios":[{"usuario":"jefferson","rol":"admin","salt":"0382d28735795b2b5fd15f8695143ac4","iter":150000,"hash":"dc0182193a5ea44ab18e558d573086f8fe092bcf6d97603612d095ad62a52722"}]};
+
+const ESTADOS = ["idea","aprobado","voz","produccion","publicado","medido"];
+const ESTADO_TXT = {idea:"IDEA",aprobado:"APROBADO",voz:"VOZ",produccion:"PRODUCCIÓN",publicado:"PUBLICADO",medido:"MEDIDO"};
+const XP_ESTADO = {idea:10,aprobado:40,voz:60,produccion:80,publicado:120,medido:150};
+const ROLES = {
+  admin:{label:"ADMIN",edit:true,tabs:["tablero","ganchos","metricas","reglas","equipo"]},
+  gerente:{label:"GERENTE",edit:true,tabs:["tablero","ganchos","metricas","reglas"]},
+  colaborador:{label:"COLAB",edit:false,tabs:["tablero","reglas"]}
+};
+const TAB_TXT = {tablero:"Tablero",ganchos:"Máquina de ganchos",metricas:"Métricas",reglas:"Reglas",equipo:"Equipo"};
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inline = (s) => esc(s)
+  .replace(/`([^`]+)`/g, "<code>$1</code>")
+  .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+  .replace(/\*([^*]+)\*/g, "<i>$1</i>")
+  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const K_OVR = "xps.overrides.v1", K_SET = "xps.settings.v1", K_LOG = "xps.logros.v1";
+let OVR = store.get(K_OVR, {}), SET = store.get(K_SET, {mute:false, wps:2.4});
+let SESSION = null;
+try { SESSION = JSON.parse(sessionStorage.getItem("xps.session")); } catch {}
+
+/* ---------- markdown mínimo ---------- */
+function md(src) {
+  const L = String(src || "").split("\n"); let h = "", i = 0;
+  const row = (l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+  while (i < L.length) {
+    const l = L[i];
+    if (/^```/.test(l)) { let b = ""; i++; while (i < L.length && !/^```/.test(L[i])) b += L[i++] + "\n"; i++; h += `<pre><code>${esc(b)}</code></pre>`; continue; }
+    if (/^#{1,4} /.test(l)) { const n = Math.min(4, l.match(/^#+/)[0].length + 1); h += `<h${n}>${inline(l.replace(/^#+ /, ""))}</h${n}>`; i++; continue; }
+    if (l.trim().startsWith("|") && /^\|[\s|:-]+\|$/.test((L[i + 1] || "").trim())) {
+      const hd = row(l); i += 2; let b = "";
+      while (i < L.length && L[i].trim().startsWith("|")) b += "<tr>" + row(L[i++]).map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>";
+      h += `<div class="scroll"><table class="${hd.length > 4 ? "" : "stack"}"><thead><tr>${hd.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${b}</tbody></table></div>`; continue;
+    }
+    if (/^> ?/.test(l)) { let b = ""; while (i < L.length && /^> ?/.test(L[i])) b += L[i++].replace(/^> ?/, "") + " "; h += `<blockquote>${inline(b)}</blockquote>`; continue; }
+    if (/^\s*([-*]|\d+\.) /.test(l)) { const ol = /^\s*\d+\./.test(l); let b = ""; while (i < L.length && /^\s*([-*]|\d+\.) /.test(L[i])) b += `<li>${inline(L[i++].replace(/^\s*([-*]|\d+\.) (\[[ x]\] )?/, (m, a, c) => c ? (c.includes("x") ? "✅ " : "⬜ ") : ""))}</li>`; h += ol ? `<ol>${b}</ol>` : `<ul>${b}</ul>`; continue; }
+    if (!l.trim()) { i++; continue; }
+    let p = ""; while (i < L.length && L[i].trim() && !/^(#|\||>|```|\s*([-*]|\d+\.) )/.test(L[i])) p += L[i++] + " ";
+    h += `<p>${inline(p)}</p>`;
+  }
+  return h;
+}
+
+/* ---------- datos con cambios locales ---------- */
+const gid = (g) => g.meta.id || g.file;
+function G(id) {
+  const base = DATA.guiones.find((g) => gid(g) === id); if (!base) return null;
+  const o = OVR[id] || {};
+  const g = structuredClone(base);
+  if (o.estado) g.meta.estado = o.estado;
+  if (o.publicado) g.meta.publicado = o.publicado;
+  if (o.puerta) Object.assign(g.puerta, o.puerta);
+  for (const [n, v] of Object.entries(o.beats || {})) { const b = g.beats.find((x) => x.n === n); if (b) b.voz = v; }
+  for (const [n, v] of Object.entries(o.ganchos || {})) { const x = g.ganchos.find((y) => y.var === n); if (x) x.voz = v; }
+  g._edited = Object.keys(o).length > 0;
+  return g;
+}
+const all = () => DATA.guiones.map((g) => G(gid(g)));
+const total = (g) => Object.values(g.puerta).reduce((a, b) => a + (+b || 0), 0);
+const passes = (g) => total(g) >= 15 && ["G1","G2","G5"].every((k) => (g.puerta[k] ?? 0) > 0);
+const save = () => { store.set(K_OVR, OVR); hud(); };
+function patch(id, fn) { OVR[id] = OVR[id] || {}; fn(OVR[id]); save(); }
+const words = (s) => String(s || "").replace(/(DUEÑO|ROBOT|CLIENTE|NARRADOR)[^:]*:/g, "").replace(/\[[^\]]*\]/g, "x").split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+
+/* ---------- sonido ---------- */
+let AC = null;
+function beep(f = 660, d = .08, type = "square", v = .05) {
+  if (SET.mute) return;
+  try { AC = AC || new AudioContext(); const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.value = v; o.connect(g).connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.stop(AC.currentTime + d); } catch {}
+}
+const coin = () => { beep(988, .07); setTimeout(() => beep(1319, .18), 70); };
+const fanfare = () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, .12, "square", .06), i * 110));
+
+let toastT;
+function toast(title, sub = "") {
+  const t = $("#toast"); t.innerHTML = `<b class="px">${esc(title)}</b>${esc(sub)}`; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2800);
+}
+
+/* ---------- HUD, XP y logros ---------- */
+function weekStart(d = new Date()) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+function parseLocal(s) { const m = String(s || "").match(/(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
+function stats() {
+  const gs = all(); let xp = 0;
+  for (const g of gs) { xp += XP_ESTADO[g.meta.estado] || 0; if (passes(g)) xp += 30; }
+  const ws = weekStart(); const pubWeek = gs.filter((g) => { const d = parseLocal(g.meta.publicado); return d && d >= ws; }).length;
+  return {gs, xp, lv: Math.floor(xp / 250) + 1, into: xp % 250, pubWeek};
+}
+const LOGROS = [
+  ["primer", "PRIMER GUION", "El banco ya no está vacío", (s) => s.gs.length > 0],
+  ["puerta", "PUERTA SUPERADA", "Un guion llegó a 15/20", (s) => s.gs.some(passes)],
+  ["triple", "TRIPLE GANCHO", "3 ganchos de familias distintas", (s) => s.gs.some((g) => new Set(g.ganchos.map((x) => x.familia)).size >= 3)],
+  ["aire", "EN EL AIRE", "Primer video publicado", (s) => s.gs.some((g) => ["publicado","medido"].includes(g.meta.estado))],
+  ["medido", "CIENTÍFICO", "Un video medido y registrado", (s) => s.gs.some((g) => g.meta.estado === "medido")],
+  ["semana", "SEMANA COMPLETA", "3 videos publicados esta semana", (s) => s.pubWeek >= 3],
+];
+let lastLv = null; const GOT = new Set(store.get(K_LOG, []));
+function hud() {
+  if (!SESSION) return;
+  const s = stats();
+  $("#hudName").textContent = `${ROLES[SESSION.rol].label} · ${SESSION.usuario.toUpperCase()} · LV ${s.lv}`;
+  $("#xpBar").style.width = (s.into / 250 * 100) + "%";
+  $("#hearts").textContent = "♥".repeat(Math.min(3, s.pubWeek)) + "♡".repeat(Math.max(0, 3 - s.pubWeek));
+  if (lastLv !== null && s.lv > lastLv) { fanfare(); toast(`¡LEVEL UP! LV ${s.lv}`, "Sigue publicando"); }
+  lastLv = s.lv;
+  const nuevos = LOGROS.filter(([k, , , test]) => !GOT.has(k) && test(s));
+  nuevos.forEach(([k]) => GOT.add(k)); store.set(K_LOG, [...GOT]);
+  nuevos.forEach(([, t, d], i) => setTimeout(() => { fanfare(); toast("🏆 LOGRO: " + t, d); }, 400 + i * 3000));
+}
+function drawCat() {
+  const P = ["..gggggggg..",".gggggggggg.",".cccccccccc.",".kkkkkkkkkk.","kssskkkksssk","ksaskkkksask","kssskkkksssk",".kkkkkpkkkk.","w.kkkkkkkk.w","..kkkkkkkk.."];
+  const C = {g:"#55505f",c:"#efe3c2",k:"#0b0b0f",s:"#c9ccd6",a:"#ffb000",p:"#c2416b",w:"#ffffff"};
+  $("#cat").innerHTML = P.map((r, y) => [...r].map((c, x) => C[c] ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${C[c]}"/>` : "").join("")).join("");
+}
+
+/* ---------- LOGIN ---------- */
+const hex2 = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+async function verify(user, pass) {
+  const u = (USERS?.usuarios || []).find((x) => x.usuario === user.trim().toLowerCase());
+  if (!u) return null;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({name:"PBKDF2", hash:"SHA-256", salt:new TextEncoder().encode(u.salt), iterations:u.iter}, key, 256);
+  return hex2(bits) === u.hash ? {usuario:u.usuario, rol:u.rol} : null;
+}
+$("#loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault(); const err = $("#lerr"); err.textContent = "CARGANDO…";
+  let ok = null; try { ok = await verify($("#lu").value, $("#lp").value); } catch { err.textContent = "Este navegador no soporta el cifrado del login."; return; }
+  if (!ok) { beep(180, .35, "sawtooth", .06); err.textContent = "GAME OVER · ¿CONTINUAR?"; const f = $("#loginForm"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); return; }
+  coin(); SESSION = ok; try { sessionStorage.setItem("xps.session", JSON.stringify(ok)); } catch {}
+  err.textContent = ""; $("#lp").value = ""; enter();
+});
+$("#logout").addEventListener("click", () => { try { sessionStorage.removeItem("xps.session"); } catch {} SESSION = null; location.hash = ""; $("#app").classList.add("hide"); $("#login").classList.remove("hide"); });
+$("#muteBtn").addEventListener("click", () => { SET.mute = !SET.mute; store.set(K_SET, SET); $("#muteBtn").textContent = SET.mute ? "♪ OFF" : "♪ ON"; });
+
+function enter() {
+  $("#login").classList.add("hide"); $("#app").classList.remove("hide");
+  $("#muteBtn").textContent = SET.mute ? "♪ OFF" : "♪ ON";
+  drawCat(); hud(); route();
+}
+
+/* ---------- ROUTER ---------- */
+const can = () => ROLES[SESSION.rol].edit;
+function route() {
+  if (!SESSION) return;
+  const h = location.hash.slice(1) || "tablero"; const tabs = ROLES[SESSION.rol].tabs;
+  const cur = h.startsWith("guion-") ? "tablero" : (tabs.includes(h) ? h : "tablero");
+  $("#tabs").innerHTML = tabs.map((t) => `<a href="#${t}" ${t === cur ? 'aria-current="page"' : ""}>${TAB_TXT[t]}</a>`).join("");
+  const v = $("#view");
+  if (h.startsWith("guion-")) return viewGuion(v, h.slice(6));
+  ({tablero: viewBoard, ganchos: viewGanchos, metricas: viewMetricas, reglas: viewReglas, equipo: viewEquipo})[cur](v);
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+
+/* ---------- TABLERO ---------- */
+function viewBoard(v) {
+  const gs = all();
+  v.innerHTML = `<h1>Tablero de guiones</h1>
+  <p class="lead">Cada guion avanza de izquierda a derecha. Ningún guion pasa a <b>VOZ</b> sin superar la puerta (15/20). <span style="opacity:.7">Actualizado: ${esc(new Date(DATA.generado).toLocaleString("es-PE"))}</span></p>
+  <div class="board">${ESTADOS.map((e) => {
+    const list = gs.filter((g) => (g.meta.estado || "idea") === e);
+    return `<div class="col"><h3><span>${ESTADO_TXT[e]}</span><span>${list.length}</span></h3>${list.map(card).join("") || '<p class="lead" style="font-size:14px">Vacío</p>'}</div>`;
+  }).join("")}</div>`;
+  v.querySelectorAll("[data-mv]").forEach((b) => b.addEventListener("click", () => move(b.dataset.id, +b.dataset.mv)));
+}
+function card(g) {
+  const id = gid(g), t = total(g), p = passes(g), m = g.meta;
+  return `<article class="cart">
+    <a class="t" href="#guion-${esc(id)}">${esc(g.titulo)}</a>
+    <div class="chips"><span class="chip ${m.marca === "jefferson" ? "j" : "x"}">${esc(m.marca)}</span><span class="chip">${esc(m.pilar)} · ${esc(m.formato)}</span><span class="chip">${esc(m.objetivo)}</span>
+    <span class="chip ${p ? "ok" : "no"}">${t}/20</span>${g._edited ? '<span class="chip ed">editado</span>' : ""}</div>
+    ${can() ? `<div class="mv"><button data-id="${esc(id)}" data-mv="-1" aria-label="Retroceder">◀</button><button data-id="${esc(id)}" data-mv="1" aria-label="Avanzar">▶</button></div>` : ""}
+  </article>`;
+}
+function move(id, d) {
+  const g = G(id); const i = ESTADOS.indexOf(g.meta.estado || "idea"); const n = ESTADOS[i + d];
+  if (!n) return;
+  if (d > 0 && ESTADOS.indexOf(n) >= ESTADOS.indexOf("voz") && !passes(g)) { beep(180, .3, "sawtooth"); toast("BLOQUEADO", `Necesita 15/20 y sin 0 en G1, G2, G5 (tiene ${total(g)}/20)`); return; }
+  patch(id, (o) => { o.estado = n; if (n === "publicado" && !g.meta.publicado) { const d = new Date(); o.publicado = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; } });
+  d > 0 ? (coin(), toast(`+${XP_ESTADO[n] - (XP_ESTADO[ESTADOS[i]] || 0)} XP`, `${g.titulo} → ${ESTADO_TXT[n]}`)) : beep(330, .1);
+  route();
+}
+
+/* ---------- FICHA DE GUION ---------- */
+const spk = (s) => inline(s).replace(/(DUEÑO|ROBOT|CLIENTE|NARRADOR)([^:]*):/g, '<span class="spk">$1$2:</span>');
+function viewGuion(v, id) {
+  const g = G(id); if (!g) { v.innerHTML = "<h1>No encontrado</h1><p><a href='#tablero'>Volver</a></p>"; return; }
+  const m = g.meta, ed = can() ? 'contenteditable="true" spellcheck="true"' : "", o = OVR[id] || {};
+  const wc = g.beats.reduce((a, b) => a + words(b.voz), 0);
+  v.innerHTML = `
+  <p><a href="#tablero">← Tablero</a></p>
+  <div class="head"><div><h1>${esc(g.titulo)}</h1>
+    <div class="chips"><span class="chip ${m.marca === "jefferson" ? "j" : "x"}">${esc(m.marca)}</span><span class="chip">${esc(m.pilar)}</span><span class="chip">formato ${esc(m.formato)}</span><span class="chip">${esc(m.objetivo)}</span>${g._edited ? '<span class="chip ed">cambios sin pasar a Claude</span>' : ""}</div></div>
+    <div class="actions"><button class="btn-amb" id="tpOpen">🎙 Teleprompter</button><button id="cpVoice">Copiar texto de voz</button>${can() ? `<button class="btn-hot" id="cpClaude">Copiar cambios para Claude</button><button id="reset">Descartar cambios</button>` : ""}</div>
+  </div>
+  ${g.intro ? `<div class="md">${md(g.intro)}</div>` : ""}
+  <div class="sec"><div class="meta">
+    <div><span>Palabras (voz)</span><b>${wc} · ≈${Math.round(wc / 2.4)} s a 2.4 p/s</b></div>
+    <div><span>Duración objetivo</span><b>${esc(m.duracion_objetivo_s)} s</b></div>
+    <div><span>Voz</span><b>${esc(m.voz)}</b></div>
+    <div><span>¿A quién se lo mandan?</span><b>${esc(m.envio)}</b></div>
+    <div><span>CTA</span><b>${esc(m.cta)}</b></div>
+  </div>
+  <div class="steps" role="group" aria-label="Estado">${ESTADOS.map((e) => `<button data-st="${e}" class="${(m.estado || "idea") === e ? "on" : ""}" ${can() ? "" : "disabled"}>${ESTADO_TXT[e]}</button>`).join("")}</div></div>
+
+  <div class="sec"><h2>Ganchos</h2><div class="hooks">${g.ganchos.map((h) => `
+    <div class="hook ${o.ganchos?.[h.var] ? "edited" : ""}"><span class="v">VAR ${esc(h.var)} · ${esc(h.familia)}</span>
+      <div ${ed} data-hook="${esc(h.var)}">${esc(h.voz)}</div>
+      <div><span class="chip">pantalla</span> ${inline(h.pantalla)}</div><div style="color:var(--mut);font-size:14px">${inline(h.cuadro)}</div></div>`).join("")}</div></div>
+
+  <div class="sec"><h2>Guion por beats</h2><p class="lead">${can() ? "Toca la columna Voz para editar. Se guarda en este navegador hasta que lo pases a Claude." : ""}</p>
+  <div class="scroll"><table class="beats"><thead><tr><th>#</th><th>t</th><th>Voz</th><th>Pantalla</th><th>Visual</th><th>Cámara</th><th>SFX</th><th>Énfasis</th></tr></thead><tbody>
+  ${g.beats.map((b) => `<tr class="${o.beats?.[b.n] ? "edited" : ""}"><td>${esc(b.n)}</td><td style="white-space:nowrap">${esc(b.t)}</td><td><div ${ed} data-beat="${esc(b.n)}">${spk(b.voz)}</div></td><td data-l="Pantalla">${inline(b.pantalla)}</td><td data-l="Visual">${inline(b.visual)}</td><td data-l="Cámara">${inline(b.camara)}</td><td data-l="SFX">${inline(b.sfx)}</td><td data-l="Énfasis">${inline(b.enfasis)}</td></tr>`).join("")}
+  </tbody></table></div></div>
+
+  <div class="sec"><h2>Puerta de calidad</h2><div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:10px">
+    <div class="score" id="sc"></div><div class="verdict" id="vd"></div></div>
+    <div class="gate">${DATA.puertaCriterios.map((c) => `<div class="grow"><b>${esc(c.id)}</b><div>${esc(c.nombre)}<small>0: ${esc(c.c0)} · 2: ${esc(c.c2)}</small></div>
+      <div class="seg">${[0,1,2].map((n) => `<button data-g="${esc(c.id)}" data-n="${n}" ${can() ? "" : "disabled"}>${n}</button>`).join("")}</div></div>`).join("")}</div>
+    ${g.notasPuerta.length ? `<h3 style="margin-top:14px">Qué cambiar</h3><ul>${g.notasPuerta.map((n) => `<li>${inline(n)}</li>`).join("")}</ul>` : ""}
+  </div>
+
+  ${g.fuentes.length ? `<div class="sec"><h2>Datos y fuentes</h2><div class="scroll"><table class="stack"><thead><tr><th>Dato</th><th>Fuente</th><th>Verificado</th></tr></thead><tbody>${g.fuentes.map((f) => `<tr><td>${inline(f.dato)}</td><td>${inline(f.fuente)}</td><td>${inline(f.verificado)}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
+  ${g.extras.map((x) => `<div class="sec md"><h2>${inline(x.titulo)}</h2>${md(x.cuerpo)}</div>`).join("")}`;
+
+  const paint = () => {
+    const gg = G(id); $("#sc").textContent = `${total(gg)}/20`;
+    const p = passes(gg); $("#vd").innerHTML = p ? '<span style="color:var(--ok)">PASA · se puede producir</span>' : '<span style="color:var(--bad)">NO PASA · reescribir antes de grabar</span>';
+    v.querySelectorAll("[data-g]").forEach((b) => b.classList.toggle("on", (gg.puerta[b.dataset.g] ?? -1) === +b.dataset.n));
+  };
+  paint();
+  v.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => {
+    const before = passes(G(id)); patch(id, (o) => { o.puerta = {...(o.puerta || {}), [b.dataset.g]: +b.dataset.n}; }); beep(520 + 120 * +b.dataset.n, .05); paint();
+    if (!before && passes(G(id))) { fanfare(); toast("PUERTA SUPERADA", "+30 XP · ya se puede grabar"); }
+  }));
+  v.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", () => {
+    const cur = ESTADOS.indexOf(G(id).meta.estado || "idea"), n = ESTADOS.indexOf(b.dataset.st); if (n !== cur) move(id, n - cur);
+  }));
+  const onEdit = (attr, key) => v.querySelectorAll(`[${attr}]`).forEach((el) => el.addEventListener("blur", () => {
+    const k = el.getAttribute(attr), txt = el.innerText.replace(/\s+/g, " ").trim();
+    const base = DATA.guiones.find((x) => gid(x) === id)[key === "beats" ? "beats" : "ganchos"].find((x) => (key === "beats" ? x.n : x.var) === k).voz;
+    patch(id, (o) => { o[key] = o[key] || {}; if (txt === base) delete o[key][k]; else o[key][k] = txt; if (!Object.keys(o[key]).length) delete o[key]; });
+    el.closest("tr,.hook").classList.toggle("edited", txt !== base);
+  }));
+  onEdit("data-beat", "beats"); onEdit("data-hook", "ganchos");
+  $("#tpOpen").addEventListener("click", () => openTP(id));
+  $("#cpVoice").addEventListener("click", () => copy(voiceText(G(id)), "Texto de voz copiado"));
+  $("#cpClaude")?.addEventListener("click", () => copy(changesText(id), "Pégalo en el chat de Claude"));
+  $("#reset")?.addEventListener("click", (e) => {
+    if (e.currentTarget.dataset.sure !== "1") { e.currentTarget.dataset.sure = "1"; e.currentTarget.textContent = "¿Seguro? Toca otra vez"; return; }
+    delete OVR[id]; save(); route();
+  });
+}
+const voiceText = (g) => g.beats.map((b) => `[${b.n} · ${b.t}s] ${b.voz.replace(/\*\*/g, "")}`).join("\n");
+function changesText(id) {
+  const g = G(id), o = OVR[id] || {}, base = DATA.guiones.find((x) => gid(x) === id);
+  const L = [`Actualiza el guion \`guiones/${base.file}\` con estos cambios del panel:`];
+  if (o.estado) L.push(`- estado: ${base.meta.estado} → ${o.estado}`);
+  if (o.publicado) L.push(`- publicado: ${o.publicado}`);
+  if (o.puerta) L.push(`- puerta: ${Object.entries(o.puerta).map(([k, v]) => `${k}=${v}`).join(", ")} (total ${total(g)}/20)`);
+  for (const [k, v] of Object.entries(o.ganchos || {})) L.push(`- gancho ${k}: "${v}"`);
+  for (const [k, v] of Object.entries(o.beats || {})) L.push(`- beat ${k} (voz): "${v}"`);
+  if (L.length === 1) L.push("- (sin cambios)");
+  L.push("", "Revisa si los cambios rompen la puerta de calidad, actualiza el .md y regenera el panel.");
+  return L.join("\n");
+}
+async function copy(txt, ok) { try { await navigator.clipboard.writeText(txt); coin(); toast("COPIADO", ok); } catch { showCopy(txt); } }
+function showCopy(txt) { const v = $("#view"); const d = document.createElement("div"); d.className = "sec"; d.innerHTML = `<h3>Copia manual</h3><textarea rows="8" readonly>${esc(txt)}</textarea>`; v.prepend(d); d.querySelector("textarea").select(); window.scrollTo(0, 0); }
+
+/* ---------- TELEPROMPTER ---------- */
+let TP = {id:null, play:false, t0:0, acc:0, raf:0, lines:[], tot:0};
+function openTP(id) {
+  const g = G(id); TP.id = id;
+  $("#tpTitle").textContent = g.titulo;
+  $("#tpHook").innerHTML = g.ganchos.map((h) => `<option value="${esc(h.var)}">${esc(h.var)}</option>`).join("");
+  $("#tp").classList.remove("hide"); document.body.style.overflow = "hidden";
+  buildTP(); try { document.documentElement.requestFullscreen?.().catch(() => {}); } catch {}
+}
+function buildTP() {
+  const g = G(TP.id), hv = $("#tpHook").value || "A", hook = g.ganchos.find((h) => h.var === hv);
+  const beats = g.beats.map((b, i) => ({n:b.n, t:b.t, voz: i === 0 && hook ? hook.voz : b.voz}));
+  let acc = 0; TP.lines = beats.map((b) => { const w = words(b.voz); const s = acc; acc += w; return {...b, w0:s, w}; }); TP.tot = acc;
+  $("#tpText").innerHTML = TP.lines.map((l) => `<p><span class="beat">BEAT ${esc(l.n)} · ${esc(l.t)}s</span>${spk(l.voz.replace(/"/g, "")).replace(/ \/ /g, "<br>")}</p>`).join("");
+  stopTP(true);
+}
+function stopTP(reset) { TP.play = false; cancelAnimationFrame(TP.raf); if (reset) TP.acc = 0; $("#tpPlay").textContent = "▶ Grabar"; frame(true); }
+function frame(once) {
+  const el = (TP.acc + (TP.play ? (performance.now() - TP.t0) / 1000 : 0));
+  const wi = el * SET.wps; const ps = [...$("#tpText").children]; const view = $("#tpView").clientHeight;
+  let cur = TP.lines.findIndex((l) => wi < l.w0 + l.w); if (cur < 0) cur = TP.lines.length - 1;
+  ps.forEach((p, i) => p.classList.toggle("cur", i === cur));
+  const l = TP.lines[cur], p = ps[cur]; const frac = l ? Math.min(1, Math.max(0, (wi - l.w0) / Math.max(1, l.w))) : 0;
+  const y = p ? p.offsetTop + p.offsetHeight * frac : 0;
+  $("#tpText").style.transform = `translateY(${view * .38 - y}px)`;
+  const s = Math.floor(el); $("#tpClock").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")} / ≈${Math.round(TP.tot / SET.wps)}s`;
+  $("#tpWps").textContent = `${SET.wps.toFixed(1)} p/s`;
+  if (TP.play && wi >= TP.tot + 2) { stopTP(false); fanfare(); toast("¡TOMA COMPLETA!", "Si te trabaste, marca esa frase y edítala"); return; }
+  if (TP.play && !once) TP.raf = requestAnimationFrame(() => frame());
+}
+async function playTP() {
+  if (TP.play) { TP.acc += (performance.now() - TP.t0) / 1000; stopTP(false); return; }
+  const c = $("#tpCount"); c.classList.remove("hide");
+  for (const n of [3, 2, 1]) { c.textContent = n; beep(n === 1 ? 880 : 440, .12); await new Promise((r) => setTimeout(r, 700)); }
+  c.classList.add("hide"); TP.play = true; TP.t0 = performance.now(); $("#tpPlay").textContent = "❚❚ Pausa"; frame();
+}
+function closeTP() { stopTP(true); $("#tp").classList.add("hide"); document.body.style.overflow = ""; try { document.fullscreenElement && document.exitFullscreen(); } catch {} }
+$("#tpPlay").addEventListener("click", playTP);
+$("#tpRestart").addEventListener("click", () => stopTP(true));
+$("#tpClose").addEventListener("click", closeTP);
+$("#tpHook").addEventListener("change", buildTP);
+$("#tpSlow").addEventListener("click", () => { SET.wps = Math.max(1.4, +(SET.wps - .2).toFixed(1)); store.set(K_SET, SET); frame(true); });
+$("#tpFast").addEventListener("click", () => { SET.wps = Math.min(4, +(SET.wps + .2).toFixed(1)); store.set(K_SET, SET); frame(true); });
+$("#tpView").addEventListener("click", playTP);
+addEventListener("keydown", (e) => { if ($("#tp").classList.contains("hide")) return; if (e.code === "Space") { e.preventDefault(); playTP(); } if (e.key === "Escape") closeTP(); });
+addEventListener("resize", () => frame(true));
+
+/* ---------- MÁQUINA DE GANCHOS ---------- */
+function viewGanchos(v) {
+  const B = DATA.ganchosBanco;
+  v.innerHTML = `<h1>Máquina de ganchos</h1><p class="lead">Tira de la palanca, escribe tu gancho con esa familia y deja que el checklist lo juzgue. Tres ganchos por guion, de familias distintas.</p>
+  <div class="slot">
+    <div class="sec" style="display:grid;gap:12px"><div class="reel" id="reel">¿Qué familia toca?</div>
+      <button class="btn-amb px" id="spin" style="font-size:13px">🎰 TIRAR</button>
+      <div id="fam"></div></div>
+    <div class="sec" style="display:grid;gap:10px"><label for="hk"><b>Tu gancho (0–2 s)</b></label>
+      <textarea id="hk" rows="3" placeholder="Busqué 'pollería en Villa El Salvador'… y salió la de mi competencia."></textarea>
+      <ul class="checks" id="chk"></ul><button id="cpHook">Copiar gancho</button></div>
+  </div>
+  <div class="sec"><h2>Banco completo</h2><div class="scroll"><table class="stack"><thead><tr><th>Familia</th><th>Plantilla</th><th>Ejemplo</th></tr></thead><tbody>
+  ${B.map((b) => `<tr><td><b>${inline(b.familia)}</b></td><td>${inline(b.plantilla)}</td><td>${inline(b.ejemplo)}</td></tr>`).join("")}</tbody></table></div></div>`;
+  const showFam = (b) => { $("#fam").innerHTML = `<p><b>Plantilla:</b> ${inline(b.plantilla)}</p><p><b>Ejemplo:</b> ${inline(b.ejemplo)}</p>`; };
+  $("#spin").addEventListener("click", () => {
+    const btn = $("#spin"); btn.disabled = true; let n = 0; const end = 14 + Math.floor(Math.random() * B.length);
+    const tick = () => { const b = B[n % B.length]; $("#reel").textContent = b.familia; beep(300 + (n % 5) * 80, .04); n++;
+      if (n <= end) setTimeout(tick, 40 + n * 6); else { btn.disabled = false; coin(); showFam(b); } };
+    tick();
+  });
+  const check = () => {
+    const t = $("#hk").value.trim(), w = t.split(/\s+/).filter(Boolean).length, low = t.toLowerCase();
+    const C = [
+      [w > 0 && w <= 14, `Corto: ${w} palabras (≤ 14 para caber en 0–2 s)`],
+      [!/^(hola|buenas|hey|en este video|hoy te|¿sab[ií]as que)/.test(low), "No abre con saludo, contexto ni “¿sabías que…?”"],
+      [/\d|uno|dos|tres|cero|mil|soles|\bs\/|villa|lima|google|whatsapp|facebook|pollería|bodega|ferreter/i.test(t), "Tiene algo concreto (número, lugar, marca, negocio)"],
+      [/(pero|y |hoy|ya no|nadie|ningun|perd|gratis|vs|más que|menos que|solo|sin )/i.test(t) || /[?¿]/.test(t), "Hay contraste, pérdida o conflicto"],
+    ];
+    $("#chk").innerHTML = C.map(([ok, s]) => `<li class="${t ? (ok ? "ok" : "no") : ""}">${esc(s)}</li>`).join("");
+  };
+  $("#hk").addEventListener("input", check); check();
+  $("#cpHook").addEventListener("click", () => copy($("#hk").value, "Gancho copiado"));
+}
+
+/* ---------- MÉTRICAS ---------- */
+function viewMetricas(v) {
+  v.innerHTML = `<h1>Métricas y diagnóstico</h1>
+  <p class="lead">Mete los números de un video a las 48 h. El diagnóstico sigue el §9 del sistema. Los umbrales son provisionales hasta tener 5 videos propios; luego mandan tus promedios.</p>
+  <div class="sec"><form id="mf" class="meta" style="align-items:end">
+    <label>Video<select id="mv">${all().map((g) => `<option value="${esc(gid(g))}">${esc(g.titulo)}</option>`).join("")}</select></label>
+    <label>Red<select id="mr"><option>Reels</option><option>TikTok</option><option>Shorts</option><option>Facebook</option></select></label>
+    <label>Vistas<input id="mvw" inputmode="numeric"></label>
+    <label>Retención a 3 s (%)<input id="m3" inputmode="decimal"></label>
+    <label>% visto promedio<input id="mpv" inputmode="decimal"></label>
+    <label>Envíos por cada 1000 de alcance<input id="mse" inputmode="decimal"></label>
+    <label>Mensajes de negocio (leads)<input id="mld" inputmode="numeric"></label>
+  </form><div id="dg" style="margin-top:14px"></div><button id="cpRow" style="margin-top:10px">Copiar fila para el registro</button></div>
+  <div class="sec md">${md(DATA.docs.registro)}</div><div class="sec md">${md(DATA.docs.aprendizajes)}</div>`;
+  const num = (s) => { const x = parseFloat(String($(s).value).replace(",", ".")); return isNaN(x) ? null : x; };
+  const diag = () => {
+    const r3 = num("#m3"), pv = num("#mpv"), se = num("#mse"), ld = num("#mld");
+    const g = G($("#mv").value); const out = [];
+    if (r3 === null && pv === null && se === null && ld === null) { $("#dg").innerHTML = '<p class="lead">Escribe al menos un número.</p>'; return ""; }
+    if (ld > 0) out.push(["ok", "Hay mensajes de negocio: funciona para clientes. Haz más de este pilar aunque las vistas sean bajas."]);
+    if (r3 !== null && r3 < 50) out.push(["no", "GANCHO: se van en los primeros segundos. Cambia de familia de gancho y haz el primer cuadro legible sin audio."]);
+    else if (pv !== null && pv < 35) out.push(["no", "ESCALADA: el gancho funciona pero se caen a la mitad. Más “pero / entonces”, re-gancho antes del segundo 15, corta contexto."]);
+    else if (se !== null && se < 2) out.push(["no", "COMPARTIBLE: lo ven, pero no lo mandan. Tarjeta-dato más clara o una frase citable."]);
+    else out.push(["ok", "Retención y envíos sin alarma con los umbrales provisionales."]);
+    if (g.meta.objetivo === "conversion" && !(ld > 0)) out.push(["no", "Era de conversión y no trajo mensajes: el tema atrae a quien no compra o el CTA no tiene oferta clara."]);
+    $("#dg").innerHTML = `<ul class="checks">${out.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join("")}</ul>`;
+    return out.map((x) => x[1].split(":")[0]).join(" / ");
+  };
+  v.querySelector("#mf").addEventListener("input", diag); diag();
+  $("#cpRow").addEventListener("click", () => {
+    const g = G($("#mv").value), m = g.meta, d = new Date(), f = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const c = (s) => $(s).value || "";
+    copy(`Añade esta fila a contexto/registro-videos.md:\n| ${f} | ${gid(g)} | ${m.marca} | ${m.pilar} | ${m.objetivo} | ${m.formato} | A | ${$("#mr").value} | ${c("#mvw")} | | ${c("#m3")} | ${c("#mpv")} | ${c("#mse")} | | | ${c("#mld")} | ${diag()} | |`, "Pégalo en el chat de Claude");
+  });
+}
+
+/* ---------- REGLAS y EQUIPO ---------- */
+function viewReglas(v) {
+  const src = DATA.docs.sistema; const hs = [...src.matchAll(/^## (.*)$/gm)].map((m) => m[1]);
+  v.innerHTML = `<div class="scroll" style="display:flex;gap:8px;padding-bottom:8px">${hs.map((h, i) => `<a class="chip" style="padding:8px 12px;text-decoration:none" href="#reglas" data-i="${i}">${esc(h.replace(/^\d+\.\s*/, ""))}</a>`).join("")}</div><div class="md" id="rg">${md(src)}</div>`;
+  v.querySelectorAll("[data-i]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); v.querySelectorAll("#rg h3")[+a.dataset.i]?.scrollIntoView({behavior:"smooth"}); }));
+}
+function viewEquipo(v) {
+  v.innerHTML = `<h1>Equipo</h1><p class="lead">Roles preparados para cuando entre más gente. Hoy solo existe administrador.</p>
+  <div class="sec"><div class="scroll"><table class="stack"><thead><tr><th>Usuario</th><th>Rol</th><th>Puede</th></tr></thead><tbody>
+  ${(USERS.usuarios || []).map((u) => `<tr><td>${esc(u.usuario)}</td><td>${esc(ROLES[u.rol]?.label || u.rol)}</td><td>${esc((ROLES[u.rol]?.tabs || []).map((t) => TAB_TXT[t]).join(", "))}${ROLES[u.rol]?.edit ? " · edita" : " · solo lectura"}</td></tr>`).join("")}
+  </tbody></table></div></div>
+  <div class="sec md">${md("### Roles\n| Rol | Ve | Edita |\n|---|---|---|\n| Admin | Todo + Equipo | Sí |\n| Gerente | Tablero, ganchos, métricas, reglas | Sí |\n| Colaborador | Tablero, guiones y teleprompter, reglas | No |\n\n### Añadir a alguien\nEn el repo: `npm run panel:user -- nombre colaborador` y luego `npm run panel`.\n\n> Este login protege la pantalla, no los datos: los guiones van dentro del HTML. Antes de publicarlo en xapiensys.com para varias personas, el login y los datos tienen que pasar a un backend (ver `panel/README.md`).")}</div>`;
+}
+
+if (SESSION && USERS?.usuarios?.some((u) => u.usuario === SESSION.usuario)) enter();
+}
+</script>
+</body>
+</html>

@@ -15,6 +15,8 @@ Antes de escribir un guion, proponer una idea o diseñar un video, **lee siempre
 
 Todo guion se escribe con la plantilla `guiones/_plantilla.md` (skill `guion-viral`) y **no se produce** (voz, imágenes, render) si no pasa la puerta de calidad. Tras publicar, registrar en `contexto/registro-videos.md`.
 
+**Panel de equipo:** después de crear o editar cualquier guion o archivo de `contexto/`, ejecuta `npm run panel` para regenerar `panel/index.html` y súbelo en el mismo commit. Cuando el usuario pegue un bloque "Actualiza el guion … con estos cambios del panel", aplícalo al `.md`, revisa la puerta de calidad y regenera. Ver `panel/README.md`.
+
 Sigue su estilo y tono. Si alguno está vacío (solo plantilla), avisa al usuario antes de continuar.
 
 **Nube (Claude Code Web/Móvil):** el MCP de fal está en `.mcp.json` y lee la variable de entorno `FAL_KEY` (configúrala en el entorno del proyecto en la nube; nunca la subas al repo).

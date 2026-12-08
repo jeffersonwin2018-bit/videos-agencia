@@ -38,5 +38,8 @@ description: Genera, revisa y puntúa guiones de videos cortos para Jefferson o 
 - No usar logos ni mascotas de otras marcas (se pueden nombrar).
 - Un objetivo y un CTA por video.
 
-## 4. Después de producir
+## 4. Panel
+Tras guardar o editar un guion, ejecutar `npm run panel` y commitear `panel/index.html` junto con el `.md`. Si el usuario pega cambios copiados del panel, aplicarlos al `.md` (revisar la puerta) y regenerar.
+
+## 5. Después de producir
 Cuando el video se publique, añadir la fila en `contexto/registro-videos.md`. Cada 10 filas, actualizar `contexto/aprendizajes.md`.
