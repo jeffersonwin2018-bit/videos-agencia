@@ -102,7 +102,7 @@ export const AnthropicNiveles: React.FC = () => {
         <Finish cuts={CUTS} flashes={FLASHES} />
       </>}
       {/* audio */}
-      <Audio src={staticFile('audio/anthropic-voz.wav')} />
+      <Audio src={staticFile('audio/anthropic-voz-norm.mp3')} />
       {SFX.map(([at, f, v], i) => (
         <Sequence key={i} from={Math.max(0, Math.round(at * FPS))} durationInFrames={Math.round(2.5 * FPS)} layout="none">
           <Audio src={staticFile(`sfx/${f}.wav`)} volume={v} />
