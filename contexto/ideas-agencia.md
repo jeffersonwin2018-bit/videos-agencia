@@ -16,7 +16,7 @@
 - [ ] Más biografías/historias de empresas en formato D ("de cero a X").
 
 ### Banco nuevo (sistema de guiones, dic. 2026; puntuar con la puerta antes de producir)
-- [x] **X1 · Xapiensys:** "La pollería que no sale en Google" → guion en `guiones/2026-12-xapiensys-no-sale-en-google.md` (18/20).
+- [x] **X1 · Xapiensys:** "La pollería que no sale en Google" → guion en `guiones/2026-12-xapiensys-no-sale-en-google.md` (19/20).
 - [ ] **J2 · Jefferson:** "Le pedí la misma web a tres IAs" → esqueleto en `guiones/2026-12-jefferson-tres-ias-una-web.md`. Bloqueado hasta hacer la prueba real.
 - [ ] **X1 · Xapiensys:** "—¿Tienes web? —Tengo Facebook." (sketch, situación reconocible).
 - [x] **X1 · Xapiensys:** el pedido de WhatsApp que se respondió 2 horas tarde → `guiones/2026-12-xapiensys-whatsapp-dos-horas.md` (19/20).
@@ -27,7 +27,7 @@
 
 ## En producción / pendientes
 0. **Semana de arranque (dic. 2026), en este orden:**
-   1. Xapiensys · "La pollería que no sale en Google" (18/20). Primero porque es el que más vende y abre el tema.
+   1. Xapiensys · "La pollería que no sale en Google" (19/20). Primero porque es el que más vende y abre el tema.
    2. Jefferson · "Cuánto costó este video" (18/20 con G5 pendiente). Se llena con los números reales del 1 y lo muestra.
    3. Xapiensys · "La torta que se vendió en otro lado" (19/20). Continúa el 1: primero que te encuentren, después que no se vayan.
    Producir 1 y 3 juntos (mismas voces de robot) y el 2 al final, con los costos medidos.

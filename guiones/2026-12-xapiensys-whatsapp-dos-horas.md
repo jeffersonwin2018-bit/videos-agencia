@@ -6,8 +6,8 @@ marca: xapiensys
 pilar: X1                      # el dolor del local
 objetivo: confianza
 formato: A                     # sketch: dueña (gata NPC con gorro de pastelera) vs. robot Xapiensys + chat animado
-duracion_objetivo_s: 42
-palabras: 104                  # ~42 s a 2.5 palabras/s
+duracion_objetivo_s: 40
+palabras: 100                  # ~40 s a 2.5 palabras/s
 voz: elevenlabs                # dueña (adulta, cálida), robot (la misma voz del video de la pollería), cliente (joven)
 musica: groove                 # drop en el beat 6 (tarjeta de las 3 funciones)
 envio: "Se lo manda a la tía de la pastelería o al dueño que siempre responde tarde, porque 'eres tú'"
@@ -30,16 +30,16 @@ Recomendado publicar A (se entiende en silencio: cualquiera ha visto ese chat). 
 
 | # | t (s) | Voz | Pantalla | Visual / escena | Cámara | SFX | Énfasis |
 |---|---|---|---|---|---|---|---|
-| 1 | 0–3 | CLIENTE: ¿Tienen torta de tres leches para hoy? | 9:41 p. m. | Chat genérico; burbuja del cliente con hora | push-in al chat | pop de mensaje | hoy |
+| 1 | 0–3 | CLIENTE: ¿Tienen torta de tres leches para hoy? | 9:41 p. m. | Chat genérico; burbuja del cliente con hora y doble check gris | push-in al chat | pop de mensaje | hoy |
 | 2 | 3–6 | DUEÑA: Sí hay, joven. / CLIENTE: Ya compré en otro lado. | 11:52 p. m. · 2 h 11 min | El reloj del chat corre de 9:41 a 11:52; llega la respuesta y al instante la del cliente | corte seco + punch-in en "11:52" | reloj acelerado + pop | otro lado |
-| 3 | 6–9 | DUEÑA: ¡Pero estaba horneando! / ROBOT: Y él estaba antojado. | | Dueña con bandeja humeante → robot cruzado de brazos | corte a cada réplica | horno "ding" | antojado |
-| 4 | 9–13 | DUEÑA: No puedo estar pegada al celular todo el día. / ROBOT: No tienes que. Tu WhatsApp puede contestar solo. | | Dueña con harina hasta los codos; el celular vibra sobre la mesa | paneo lateral | vibración | solo |
-| 5 | 13–16 | DUEÑA: ¿Y eso cuánto cuesta? / ROBOT: Nada. Viene en WhatsApp Business. | GRATIS | Sello "GRATIS" sobre un celular genérico | punch-in en el sello | sello | nada |
-| 6 | 16–23 | ROBOT: Tres cosas: un mensaje de bienvenida, un mensaje de ausencia y respuestas rápidas. | 1. Bienvenida · 2. Ausencia · 3. Respuestas rápidas | **Tarjeta-dato** (momento compartible): tres casillas que se marcan, limpia, legible sin audio | estático, tarjeta | beam ×3 | tres |
-| 7 | 23–28 | ROBOT: Ausencia: "Estoy horneando. Te respondo en veinte minutos. Precios aquí." | "Estoy horneando. Te respondo en 20 min." | El mensaje se escribe solo dentro del chat | push-in lento | tecleo | veinte |
-| 8 | 28–32 | DUEÑA: ¿Y eso vende? / ROBOT: Solo no. Pero evita que se vaya a buscar otra. | | Cliente-gato con el dedo sobre "buscar"… y lo retira | corte a 2 planos | — | otra |
-| 9 | 32–37 | CLIENTE: ¿Tienen torta de tres leches para hoy? / CLIENTE: Ok, la separo. | 9:41 p. m. · respondido al instante | **Callback** del beat 1: mismo chat, misma hora; el mensaje de ausencia llega al toque; glow dorado | mismo push-in del inicio | pop + power-up | separo |
-| 10 | 37–41 | ROBOT: ¿Cuánto tarda tu negocio en responder un WhatsApp? Sé honesto. | ¿Cuánto tardas tú? | Caja de comentario tecleándose | zoom suave | tecleo | honesto |
+| 3 | 6–9 | DUEÑA: ¡Estaba horneando! / ROBOT: Y él estaba antojado. | | Dueña con bandeja humeante → robot cruzado de brazos | corte a cada réplica | horno "ding" | antojado |
+| 4 | 9–13 | DUEÑA: No puedo vivir pegada al celular. / ROBOT: No tienes que. Tu WhatsApp puede contestar por ti. | | Dueña con harina hasta los codos; el celular vibra solo sobre la mesa | paneo lateral | vibración | ti |
+| 5 | 13–16 | DUEÑA: ¿Cuánto cuesta eso? / ROBOT: Cero. Viene en WhatsApp Business. | S/ 0 | Sello "S/ 0" sobre un celular genérico | punch-in en el sello | sello | cero |
+| 6 | 16–22 | ROBOT: Tres funciones: bienvenida, ausencia y respuestas rápidas. | 1. Bienvenida · 2. Ausencia · 3. Respuestas rápidas | **Tarjeta-dato** (momento compartible): tres casillas que se marcan, legible sin audio | estático, tarjeta | beam ×3 | tres |
+| 7 | 22–27 | ROBOT: La de ausencia dice: "Estoy horneando. Te respondo en veinte minutos. Precios aquí." | "Estoy horneando. Te respondo en 20 min." | El mensaje se escribe solo dentro del chat | push-in lento | tecleo | veinte |
+| 8 | 27–31 | DUEÑA: ¿Y eso vende? / ROBOT: Solo, no. Pero un "en veinte minutos" se espera. Un visto, no. | Un visto no se espera. | Cliente-gato con el dedo sobre "buscar otra pastelería"… y lo retira | corte a 2 planos | — | visto |
+| 9 | 31–36 | CLIENTE: ¿Tienen torta de tres leches para hoy? / CLIENTE: Ok, me la separas. | 9:41 p. m. · respondido al instante | **Callback** del beat 1: mismo chat, misma hora; el mensaje de ausencia llega al toque; glow dorado | mismo push-in del inicio | pop + power-up | separas |
+| 10 | 36–40 | ROBOT: ¿Cuánto tarda tu negocio en responder un WhatsApp? Sé honesto. | ¿Cuánto tardas tú? | Caja de comentario tecleándose | zoom suave | tecleo | honesto |
 
 ## Datos y fuentes
 
@@ -54,18 +54,21 @@ Nota técnica (no va en el video): el mensaje de ausencia solo sale si el celula
 
 | G1 | G2 | G3 | G4 | G5 | G6 | G7 | G8 | G9 | G10 | Total |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 19/20 |
+| 2 | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 2 | 2 | 19/20 |
 
-Qué cambiar antes de grabar:
-- Si al generar la voz pasa de 45 s, cortar primero el beat 4 (la queja de la dueña); el beat 6 no se toca.
+Cambios de la v2 (9-dic):
+- Beat 8 tenía un remate flojo ("evita que se vaya a buscar otra"). Ahora: "Un 'en veinte minutos' se espera. Un visto, no." Es la frase citable del video y va también en pantalla.
+- Réplicas más cortas en los beats 3–5 ("¡Estaba horneando!", "Cero."): en sketch, cada palabra de más es un corte que llega tarde.
+- "GRATIS" → "S/ 0": más rápido de leer y no repite el sello del video de la pollería.
+- G8 en 1: igual que el de la pollería, falta construir aquí la composición del sketch.
+- Si al generar la voz pasa de 45 s, cortar primero el beat 4; el beat 6 no se toca.
 - La palabra AUSENCIA del comentario fijado necesita su respuesta lista antes de publicar (sección de abajo).
-- G10: "Y él estaba antojado" es la frase que hace el video. Si la voz de ElevenLabs la dice plana, regenerar solo esa línea con más intención antes de tocar el resto.
 - Chat dibujado en Remotion con colores neutros: nada del logo ni del verde exacto de WhatsApp.
-- No es el mismo video que el de la pollería: aquel es "que te encuentren"; este es "que no se vayan después de encontrarte". Publicarlo después del de la pollería.
+- Va después del de la pollería: aquel es "que te encuentren"; este es "que no se vayan después de encontrarte".
 
 ## Texto del post
 
-- Descripción: No perdiste la venta por el precio. La perdiste por el visto. ¿Cuánto tardas en responder?
+- Descripción: Un "te respondo en 20 minutos" se espera. Un visto, no. ¿Cuánto tardas en responder?
 - Comentario fijado: Las tres funciones están en WhatsApp Business → Herramientas para la empresa. Si quieres, comenta AUSENCIA y te paso tres mensajes listos para copiar.
 - Hashtags: #VillaElSalvador #NegociosLima #Emprendedores #WhatsAppBusiness
 
