@@ -46,8 +46,8 @@ Recomendado publicar A; B y C como Trial Reels.
 
 | Dato dicho en el video | Fuente | Verificado |
 |---|---|---|
-| El Perfil de Empresa de Google es gratis | [Google Business Profile](https://www.google.com/business/) | Revisar antes de grabar |
-| Los resultados locales se ordenan por relevancia, distancia y prominencia; ayudan datos completos, horario, fotos y responder reseñas | [Ayuda de Google: mejorar tu posicionamiento local](https://support.google.com/business/answer/7091) | Revisar antes de grabar |
+| El Perfil de Empresa de Google es gratis | [Google Business Profile](https://www.google.com/business/) | 2026-12-09 |
+| Los resultados locales se ordenan por relevancia, distancia y prominencia; ayudan datos completos, horario, fotos y responder reseñas | [Ayuda de Google: mejorar tu posicionamiento local](https://support.google.com/business/answer/7091) | 2026-12-09 (la misma página dice que no se puede pagar para subir en el ranking local: sirve para responder comentarios) |
 | "3 días después" | Recurso de ficción del sketch. La verificación real puede tardar más; no prometerlo como plazo | — |
 
 ## Puerta de calidad

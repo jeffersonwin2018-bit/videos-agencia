@@ -19,13 +19,18 @@
 - [x] **X1 · Xapiensys:** "La pollería que no sale en Google" → guion en `guiones/2026-12-xapiensys-no-sale-en-google.md` (18/20).
 - [ ] **J2 · Jefferson:** "Le pedí la misma web a tres IAs" → esqueleto en `guiones/2026-12-jefferson-tres-ias-una-web.md`. Bloqueado hasta hacer la prueba real.
 - [ ] **X1 · Xapiensys:** "—¿Tienes web? —Tengo Facebook." (sketch, situación reconocible).
-- [ ] **X1 · Xapiensys:** el pedido de WhatsApp que se respondió 2 horas tarde (sketch con contador de tiempo).
+- [x] **X1 · Xapiensys:** el pedido de WhatsApp que se respondió 2 horas tarde → `guiones/2026-12-xapiensys-whatsapp-dos-horas.md` (19/20).
 - [ ] **X5 · Xapiensys:** "Mi sobrino me la hace" (mito vs. realidad, arena: sobrino vs. plantilla vs. a medida).
 - [ ] **X4 · Xapiensys:** demo de 30 s de un bot que toma pedidos (solo si existe y funciona de verdad).
-- [ ] **J3 · Jefferson:** "Cuánto me costó hacer este video" (construyo en público: créditos, render, errores como dato).
+- [x] **J3 · Jefferson:** "Cuánto costó este video" → `guiones/2026-12-jefferson-cuanto-costo-este-video.md` (18/20, bloqueado por G5 hasta tener los costos reales del video de la pollería).
 - [ ] **J4 · Jefferson:** opinión técnica contracorriente (definir tema con datos).
 
 ## En producción / pendientes
+0. **Semana de arranque (dic. 2026), en este orden:**
+   1. Xapiensys · "La pollería que no sale en Google" (18/20). Primero porque es el que más vende y abre el tema.
+   2. Jefferson · "Cuánto costó este video" (18/20 con G5 pendiente). Se llena con los números reales del 1 y lo muestra.
+   3. Xapiensys · "La torta que se vendió en otro lado" (19/20). Continúa el 1: primero que te encuentren, después que no se vayan.
+   Producir 1 y 3 juntos (mismas voces de robot) y el 2 al final, con los costos medidos.
 1. **Jensen Huang** (formato D): preview sin voz ya hecho (57 s). Falta que Jefferson grabe el guion en un solo audio, en orden y con pausas → voz natural → sincronizar → render final.
 2. **Historia de Anthropic:** regrabar el inicio con el nuevo gancho y corregir "escisión" y "depender" (ver `guiones-referencia.md`). Formato sugerido: narración 3D o por niveles.
 3. **Decidir en qué cuenta se publica primero:** Xapiensys, INFA o la personal.
