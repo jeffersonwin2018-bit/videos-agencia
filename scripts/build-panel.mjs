@@ -97,6 +97,97 @@ const guiones = readdirSync(guionesDir)
     };
   });
 
+// --- agenda: agenda/*.md (una semana por archivo, dos canales) ---
+// Formato: "## AAAA-MM-DD · canal", ideas "### estado · id · Título", luego "clave: valor".
+// "guion:" abre un bloque de líneas "HABLANTE: texto" hasta la siguiente clave conocida.
+const CLAVES_AGENDA = ["gancho", "texto", "guion", "remate", "cta", "envio", "fuente", "verificar"];
+const contarPalabras = (t) => (t.match(/[\p{L}\p{N}]+/gu) || []).length;
+const parseAgenda = (file) => {
+  const md = read(join("agenda", file));
+  const meta = parseYamlBlock(md);
+  const ideas = [];
+  let dia = null;
+  let canal = null;
+  let idea = null;
+  let enGuion = false;
+  for (const raw of md.split("\n")) {
+    const line = raw.trimEnd();
+    const h2 = line.match(/^## (\d{4}-\d{2}-\d{2}) · (\w+)/);
+    if (h2) { dia = h2[1]; canal = h2[2].toLowerCase(); idea = null; continue; }
+    const h3 = line.match(/^### (elegido|candidato|descartado) · ([\w-]+) · (.+)$/);
+    if (h3 && dia) {
+      idea = { id: h3[2], canal, dia, estado: h3[1], titulo: h3[3].trim(), guion: [] };
+      ideas.push(idea);
+      enGuion = false;
+      continue;
+    }
+    if (!idea || !line.trim()) continue;
+    if (/^pilar:/.test(line)) {
+      for (const par of line.split("|")) {
+        const kv = par.trim().match(/^(\w+):\s*(.*)$/);
+        if (kv) idea[kv[1]] = /^(puerta|seg)$/.test(kv[1]) ? Number(kv[2]) : kv[2].trim();
+      }
+      continue;
+    }
+    const kv = line.match(/^([a-z]+):\s*(.*)$/);
+    if (kv && CLAVES_AGENDA.includes(kv[1])) {
+      enGuion = kv[1] === "guion";
+      if (!enGuion) idea[kv[1]] = kv[2].trim();
+      continue;
+    }
+    if (enGuion) {
+      const sp = line.match(/^([A-ZÁÉÍÓÚÑ ]{3,20}):\s*(.*)$/);
+      if (sp) idea.guion.push({ quien: sp[1].trim(), texto: sp[2].trim() });
+      else if (idea.guion.length) idea.guion[idea.guion.length - 1].texto += " " + line.trim();
+    }
+  }
+  // ideas con ficha completa: completar gancho, guion y fuente desde el guion
+  for (const i of ideas) {
+    if (!i.ficha) continue;
+    const g = guiones.find((x) => x.file === i.ficha);
+    if (!g) { console.warn(`agenda: ficha no encontrada ${i.ficha} (${i.id})`); continue; }
+    i.fichaId = g.meta.id || g.file;
+    if (!i.gancho && g.ganchos[0]) i.gancho = g.ganchos[0].voz;
+    if (!i.texto && g.ganchos[0]) i.texto = g.ganchos[0].pantalla;
+    if (!i.guion.length) {
+      i.guion = g.beats
+        .map((b) => (b.voz || "").replace(/\*\*/g, "").trim())
+        .filter((v) => v && v !== "—" && !/^[A-Z ]+$/.test(v))
+        .flatMap((v) => v.split(/\s+\/\s+(?=[A-ZÁÉÍÓÚÑ ]{3,20}(?: \([^)]*\))?:)/))
+        .map((v) => {
+          const sp = v.match(/^([A-ZÁÉÍÓÚÑ ]{3,20})(?: \([^)]*\))?:\s*(.*)$/);
+          const quien = sp ? sp[1].trim() : "NARRADOR";
+          const texto = (sp ? sp[2] : v).replace(/^"(.*)"$/, "$1");
+          return { quien, texto };
+        });
+      i.palabrasDesdeFicha = true;
+    }
+    const puerta = Object.values(g.puerta).reduce((a, b) => a + b, 0);
+    if (puerta) i.puerta = puerta;
+  }
+  for (const i of ideas) {
+    const partes = i.palabrasDesdeFicha ? i.guion.map((l) => l.texto) : [i.gancho, ...i.guion.map((l) => l.texto), i.remate];
+    delete i.palabrasDesdeFicha;
+    const texto = partes.filter(Boolean).join(" ");
+    i.palabras = contarPalabras(texto.replace(/^[A-ZÁÉÍÓÚÑ ]{3,20}:/gm, ""));
+  }
+  return {
+    file,
+    inicio: meta.inicio || file.slice(0, 10),
+    dias: Number(meta.dias) || 7,
+    meta: { min: Number(meta.meta_min) || 3, max: Number(meta.meta_max) || 5 },
+    ideas,
+  };
+};
+const agenda = existsSync(join(root, "agenda"))
+  ? readdirSync(join(root, "agenda")).filter((f) => /^\d{4}-\d{2}-\d{2}\.md$/.test(f)).sort().map(parseAgenda)
+  : [];
+{
+  const ids = agenda.flatMap((s) => s.ideas.map((i) => i.id));
+  const dup = ids.filter((id, k) => ids.indexOf(id) !== k);
+  if (dup.length) throw new Error(`agenda: ids repetidos ${dup.join(", ")}`);
+}
+
 // --- sistema: ganchos, puerta, pilares ---
 const sistemaMd = read("contexto/sistema-guiones.md");
 const sisSecs = sections(sistemaMd);
@@ -111,6 +202,7 @@ const opt = (p) => (existsSync(join(root, p)) ? read(p) : "");
 const data = {
   generado: new Date().toISOString(),
   guiones,
+  agenda,
   ganchosBanco,
   puertaCriterios,
   docs: {
@@ -132,4 +224,4 @@ if (out === tpl) throw new Error("No se encontraron los marcadores /*__DATA__*/ 
 writeFileSync(join(root, "panel/index.html"), out);
 // Datos sin usuarios para el admin de xapiensys.com (lo lee en servidor desde GitHub).
 writeFileSync(join(root, "panel/data.json"), JSON.stringify(data));
-console.log(`panel/index.html listo: ${guiones.length} guiones, ${ganchosBanco.length} familias de gancho, ${puertaCriterios.length} criterios.`);
+console.log(`panel/index.html listo: ${guiones.length} guiones, ${agenda.reduce((n, s) => n + s.ideas.length, 0)} ideas en agenda, ${ganchosBanco.length} familias de gancho, ${puertaCriterios.length} criterios.`);

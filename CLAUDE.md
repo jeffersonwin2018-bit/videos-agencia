@@ -17,6 +17,8 @@ Todo guion se escribe con la plantilla `guiones/_plantilla.md` (skill `guion-vir
 
 **Panel de equipo:** después de crear o editar cualquier guion o archivo de `contexto/`, ejecuta `npm run panel` para regenerar `panel/index.html` y súbelo en el mismo commit. Cuando el usuario pegue un bloque "Actualiza el guion … con estos cambios del panel", aplícalo al `.md`, revisa la puerta de calidad y regenera. Ver `panel/README.md`.
 
+**Agenda de reels:** las ideas de la semana viven en `agenda/AAAA-MM-DD.md` (una semana por archivo, dos canales: xapiensys y jefferson; por día 3 elegidos + 2 candidatos, meta 3–5). `npm run panel` las publica en `panel/data.json` y Jefferson elige, mueve y marca hecho en xapiensys.com → Equipo → Agenda (eso se guarda en la base del sitio y manda sobre el archivo). Si pega un bloque "Agenda … Así quedó en el panel", escribir las fichas completas de los elegidos que pide.
+
 Sigue su estilo y tono. Si alguno está vacío (solo plantilla), avisa al usuario antes de continuar.
 
 **Nube (Claude Code Web/Móvil):** el MCP de fal está en `.mcp.json` y lee la variable de entorno `FAL_KEY` (configúrala en el entorno del proyecto en la nube; nunca la subas al repo).
