@@ -45,6 +45,7 @@
 | `Guion - Jensen Huang (nivel por nivel).md` | Guion ~55 s con datos verificados | Listo para grabar |
 | `Jensen Huang - preview sin voz.mp4` | 57 s, formato D completo sin narración | Esperando su voz |
 | `out/anthropic-niveles.mp4` / `_musica.mp4` | 98 s, formato D 3D (islas voxel, game over FTX, carrera de IPOs), subtítulos ES + EN, con y sin música | Entregado, falta publicar |
+| `out/leer-codigo.mp4` / `_musica.mp4` | 48 s, narración 3D cinematográfica (monolito de código, muro 45/100 de Veracode, pasillo de servidores), subtítulos ES + EN, con y sin música | Entregado, falta publicar |
 | `videos-virales-3d-gamer.skill` | Skill + kit completo (41 archivos) | Versión actual |
 
 ## Notas

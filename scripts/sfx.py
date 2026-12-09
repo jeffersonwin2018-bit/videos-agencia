@@ -93,3 +93,38 @@ save('cash', x)
 # boom grave (drop / impacto grande)
 tt = t(1.4); save('boom', np.sin(2 * np.pi * np.cumsum(55 * np.exp(-tt * 1.5) + 30) / SR) * np.exp(-tt * 2.5) + lowpass(rng.normal(size=len(tt)), 30) * np.exp(-tt * 6) * .5)
 print('extras ok')
+# --- extras cinematográficos (video "leer código")
+def reverb(x, dur=1.6, mix=0.35):
+    n = int(SR * dur); ir = lowpass(rng.normal(size=n), 8) * np.exp(-np.arange(n) / SR * 4)
+    w = np.convolve(x, ir)[:len(x) + n]
+    y = np.concatenate([x, np.zeros(n)])[:len(w)]; return y + w * mix / (np.max(np.abs(w)) + 1e-9) * np.max(np.abs(x))
+# braam: metal grave de tráiler
+tt = t(2.6); ph = lambda f0: (np.cumsum(np.full(len(tt), f0)) / SR) % 1 * 2 - 1
+x = (ph(55) + ph(55.4) * .8 + ph(110.3) * .5 + ph(82.4) * .4); x = np.tanh(lowpass(x, 14) * 2.5)
+save('braam', reverb(x * np.minimum(1, tt / 0.08) * np.exp(-tt * 1.1)))
+# impacto profundo con cola
+tt = t(1.2); x = np.sin(2 * np.pi * np.cumsum(70 * np.exp(-tt * 5) + 32) / SR) * np.exp(-tt * 3.5) + lowpass(rng.normal(size=len(tt)), 20) * np.exp(-tt * 12) * .7
+save('impact', reverb(x, 1.8, .5))
+# sub drop
+tt = t(1.3); save('subdrop', np.sin(2 * np.pi * np.cumsum(95 * np.exp(-tt * 2.2) + 28) / SR) * np.exp(-tt * 1.8))
+# alarma de producción (dos tonos)
+tt = t(1.7); fr = np.where((tt // 0.21) % 2 == 0, 880, 640)
+save('alarm', lowpass(np.sign(np.sin(2 * np.pi * np.cumsum(fr) / SR)), 5) * 0.6 * env(1.7, 0.01, 0.3))
+# rebobinado de cinta
+tt = t(1.1); fr = 300 + 2600 * tt ** 1.5 + 200 * np.sin(2 * np.pi * 23 * tt)
+save('rewind', (np.sin(2 * np.pi * np.cumsum(fr) / SR) * .35 + lowpass(rng.normal(size=len(tt)), 3) * .5 * (0.5 + 0.5 * np.sin(2 * np.pi * 31 * tt))) * env(1.1, .02, .15))
+# escáner sci-fi
+tt = t(1.3); fr = 400 + 2000 * tt / 1.3
+save('scan', (np.sin(2 * np.pi * np.cumsum(fr) / SR) * (0.6 + 0.4 * np.sin(2 * np.pi * 18 * tt)) + lowpass(rng.normal(size=len(tt)), 5) * .15) * env(1.3, .05, .4))
+# tecleo rápido (IA escribiendo)
+x = np.zeros(int(SR * 1.4))
+for k in range(38):
+    s0 = int((k * 0.034 + rng.uniform(0, .012)) * SR); tk = t(0.022); x[s0:s0 + len(tk)] += rng.normal(size=len(tk)) * np.exp(-tk * 260) * rng.uniform(.5, 1)
+save('keys', x)
+# barrido inverso (swell antes de un corte)
+tt = t(1.1); save('swell', lowpass(rng.normal(size=len(tt)), 4) * (tt / 1.1) ** 3)
+# error / denegado
+tt = t(0.4); save('error', lowpass(np.sign(np.sin(2 * np.pi * 110 * tt)) + np.sign(np.sin(2 * np.pi * 116 * tt)), 4) * env(0.4, .005, .1) * .5)
+# acierto suave
+tt = t(0.9); save('ding', (np.sin(2 * np.pi * 1318.5 * tt) + .6 * np.sin(2 * np.pi * 1975.5 * tt)) * np.exp(-tt * 5))
+print('cine ok')
