@@ -13,6 +13,10 @@
 | Número que no cuadra | 0 | 0 | |
 | Error propio | 0 | 0 | |
 
+## Voz (ElevenLabs vía fal)
+- Voz del narrador usada en "Anthropic: siete personas que renunciaron" (9-dic-2026): `elevenlabs/tts/eleven-v4`, voz **Brian**, `language_code: es`, stability 0.45. Ritmo medido: **2.15 palabras/s** (210 palabras = 98 s), más lento que el 2.4–2.6 estimado en `sistema-guiones.md`. Con esta voz: 30 s ≈ 65 palabras · 55 s ≈ 118.
+- Los números dichos en letras ("ochenta y un mil millones") alargan mucho: en pantalla van en cifras.
+
 ## Pilares y formatos que funcionan
 - (vacío: sin datos todavía)
 

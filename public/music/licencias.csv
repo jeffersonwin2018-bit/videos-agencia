@@ -1,2 +1,5 @@
 archivo,artista,fuente,atribucion,content_id
 marty-gots-a-plan.mp3,Kevin MacLeod,https://incompetech.com,"""Marty Gots a Plan"" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 · http://creativecommons.org/licenses/by/4.0/",no
+anthropic-sonilo-a.m4a,Sonilo v1.1 (generada vía fal.ai),https://fal.ai/models/sonilo/v1.1/text-to-music,,no
+anthropic-sonilo-b.m4a,Sonilo v1.1 (generada vía fal.ai),https://fal.ai/models/sonilo/v1.1/text-to-music,,no
+anthropic-musica.m4a,Sonilo v1.1 (generada vía fal.ai; pistas a+b unidas),https://fal.ai/models/sonilo/v1.1/text-to-music,,no

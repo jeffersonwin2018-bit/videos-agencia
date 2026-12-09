@@ -32,7 +32,7 @@
    3. Xapiensys · "La torta que se vendió en otro lado" (19/20). Continúa el 1: primero que te encuentren, después que no se vayan.
    Producir 1 y 3 juntos (mismas voces de robot) y el 2 al final, con los costos medidos.
 1. **Jensen Huang** (formato D): preview sin voz ya hecho (57 s). Falta que Jefferson grabe el guion en un solo audio, en orden y con pausas → voz natural → sincronizar → render final.
-2. **Historia de Anthropic:** regrabar el inicio con el nuevo gancho y corregir "escisión" y "depender" (ver `guiones-referencia.md`). Formato sugerido: narración 3D o por niveles.
+2. **Historia de Anthropic:** ✓ producido el 9-dic-2026 como `AnthropicNiveles` (formato D, 98 s, voz ElevenLabs "Brian", subtítulos ES + EN). Ficha: `guiones/2026-12-jefferson-anthropic-siete-renuncias.md`. Falta publicar y registrar en `registro-videos.md`.
 3. **Decidir en qué cuenta se publica primero:** Xapiensys, INFA o la personal.
 
 ## Historial de entregas
@@ -44,6 +44,7 @@
 | `Historia Anthropic - voz natural/documental.mp3` | 2.ª grabación (61 s) procesada | Pendiente de regrabar inicio |
 | `Guion - Jensen Huang (nivel por nivel).md` | Guion ~55 s con datos verificados | Listo para grabar |
 | `Jensen Huang - preview sin voz.mp4` | 57 s, formato D completo sin narración | Esperando su voz |
+| `out/anthropic-niveles.mp4` / `_musica.mp4` | 98 s, formato D 3D (islas voxel, game over FTX, carrera de IPOs), subtítulos ES + EN, con y sin música | Entregado, falta publicar |
 | `videos-virales-3d-gamer.skill` | Skill + kit completo (41 archivos) | Versión actual |
 
 ## Notas
