@@ -250,6 +250,36 @@
         "atribucion": "",
         "content_id": "no"
       }
+    },
+    {
+      "archivo": "elegante/costo-piano-cello-sonilo.m4a",
+      "mood": "elegante",
+      "titulo": "costo-piano-cello-sonilo",
+      "duracion_s": 55.0,
+      "lufs": -14.0,
+      "drop_s": 34.0,
+      "energia_media": null,
+      "licencia": {
+        "artista": "Sonilo v1.1 (generada con IA vía fal)",
+        "fuente": "https://fal.ai/models/sonilo/v1.1/text-to-music",
+        "atribucion": "",
+        "content_id": "no"
+      }
+    },
+    {
+      "archivo": "elegante/costo-deephouse-sonilo.m4a",
+      "mood": "elegante",
+      "titulo": "costo-deephouse-sonilo",
+      "duracion_s": 55.0,
+      "lufs": -14.0,
+      "drop_s": 12.0,
+      "energia_media": null,
+      "licencia": {
+        "artista": "Sonilo v1.1 (generada con IA vía fal)",
+        "fuente": "https://fal.ai/models/sonilo/v1.1/text-to-music",
+        "atribucion": "",
+        "content_id": "no"
+      }
     }
   ]
 }
