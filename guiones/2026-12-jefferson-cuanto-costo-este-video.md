@@ -54,7 +54,7 @@ Publicar A (el número es el gancho: S/ 1.28). B y C quedan para Trial Reels si 
 | Música: US$ 0.125 (50 s a US$ 0.0025 / s) | Tarifa `sonilo/v1.1/text-to-music` | 12-dic-2026 |
 | Efectos: US$ 0.030 (9 SFX, 14.9 s a US$ 0.002 / s) | Tarifa `elevenlabs/sound-effects/v3` | 12-dic-2026 |
 | Total S/ 1.28 | US$ 0.370 × S/ 3.47 (dólar a inicios de dic-2026, [TuCambista](https://tucambista.pe/noticias/dolares-a-soles-7-diciembre-2026)) | 12-dic-2026; actualizar el TC del día si se publica más tarde |
-| Render: 6 minutos | Reloj del render real (`npx remotion render … --concurrency=1`) en el servidor de Claude Code en la nube, 4 núcleos | Medido: 6 min 19 s (379 s) en un render completo de la misma composición con la toma 1 de voz; 1627 cuadros |
+| Render: 6 minutos | Reloj del render real (`npx remotion render … --concurrency=1`) en el servidor de Claude Code en la nube, 4 núcleos | Medido: 6 min 19 s (379 s) en un render completo de la misma composición con la toma 1 de voz; 1627 cuadros. Render final (toma 2, 1611 cuadros): 5 min 51 s. Ambos redondean a "seis"; el reloj en pantalla muestra el medido (06:19) |
 | 18/20 en la puerta | Esta misma ficha (sección de abajo) | 12-dic-2026 |
 | "Lo demás lo hizo código" | Composición en `src/costo/`; Claude Code (plan mensual, no se cobra por video) — el ticket lo declara | — |
 
