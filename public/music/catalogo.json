@@ -235,6 +235,21 @@
       "drop_s": 68.5,
       "energia_media": 0.181,
       "licencia": null
+    },
+    {
+      "archivo": "lofi/costo-video-sonilo.m4a",
+      "mood": "lofi",
+      "titulo": "costo-video-sonilo",
+      "duracion_s": 50,
+      "lufs": -14,
+      "drop_s": 11.5,
+      "energia_media": 0.159,
+      "licencia": {
+        "artista": "Sonilo v1.1 (generada con IA vía fal)",
+        "fuente": "https://fal.ai/models/sonilo/v1.1/text-to-music",
+        "atribucion": "",
+        "content_id": "no"
+      }
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "tc": 3.47,
+  "voz": 0.1522,
+  "vozTomas": 2,
+  "vozCaracteres": 1522,
+  "imagenes": 0.0627,
+  "imagenesN": 5,
+  "musica": 0.125,
+  "musicaSeg": 50,
+  "sfx": 0.0298,
+  "sfxN": 9,
+  "renderMin": 6,
+  "renderLog": [
+    "$ npx remotion render JeffersonCuantoCostoEsteVideo",
+    "Bundling 100%",
+    "Getting composition... done",
+    "Rendered 1/1627, time remaining: 24m 29s",
+    "Rendered 400/1627, time remaining: 4m 51s",
+    "Rendered 800/1627, time remaining: 3m 40s",
+    "Rendered 1627/1627",
+    "Encoded 1627/1627",
+    "+ out/borrador-toma1.mp4  61.6 MB  · 6m 19s"
+  ],
+  "renderSeg": 379
+}
